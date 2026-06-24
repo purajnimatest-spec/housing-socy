@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeServe Society ERP | PrimeServe Tech Enterprises</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --primary:#1a3a5c; --primary-dark:#0f2540; --primary-light:#2563a8;
+  --accent:#e8a020; --accent-dark:#c47f10;
+  --success:#1a7a4a; --danger:#c0392b; --warning:#e67e22; --info:#1a6fa8;
+  --sidebar-bg:#0f2540; --sidebar-active:#2563a8;
+  --sidebar-text:#b8cfe8;
+  --header-bg:#ffffff; --content-bg:#f0f4f8; --card-bg:#ffffff;
+  --border-color:#d1dde8; --text-primary:#1a2940; --text-secondary:#5a7a96; --text-muted:#8aa8c0;
+  --shadow:0 2px 12px rgba(26,58,92,0.10); --shadow-md:0 4px 20px rgba(26,58,92,0.14); --shadow-lg:0 8px 32px rgba(26,58,92,0.18);
+  --radius:10px; --radius-sm:6px; --radius-lg:16px;
+  --sidebar-width:256px; --header-height:60px;
+  --transition:all 0.20s ease;
+  --font-main:'Segoe UI',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-main);background:var(--content-bg);color:var(--text-primary);min-height:100vh;overflow-x:hidden;}
+
+/* ===== LOGIN ===== */
+#loginScreen{min-height:100vh;background:linear-gradient(135deg,#0f2540 0%,#1a3a5c 45%,#1a6fa8 100%);display:flex;align-items:center;justify-content:center;position:fixed;inset:0;z-index:9999;}
+.login-card{background:rgba(255,255,255,0.07);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:44px 40px;width:410px;max-width:95vw;box-shadow:0 24px 64px rgba(0,0,0,0.35);}
+.login-logo{text-align:center;margin-bottom:32px;}
+.login-brand-icon{width:68px;height:68px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 24px rgba(232,160,32,0.35);}
+.login-brand-icon i{font-size:30px;color:#fff;}
+.login-logo h1{font-size:20px;font-weight:700;color:#fff;}
+.login-logo p{font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;text-transform:uppercase;letter-spacing:0.8px;}
+.login-label{font-size:11px;color:rgba(255,255,255,0.55);font-weight:700;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px;}
+.login-input-wrap{position:relative;margin-bottom:16px;}
+.login-input-wrap i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.35);font-size:13px;}
+.login-input{width:100%;padding:12px 14px 12px 40px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);border-radius:9px;color:#fff;font-size:13.5px;outline:none;transition:var(--transition);}
+.login-input::placeholder{color:rgba(255,255,255,0.28);}
+.login-input:focus{border-color:var(--accent);background:rgba(255,255,255,0.14);box-shadow:0 0 0 3px rgba(232,160,32,0.18);}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;border-radius:9px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:var(--transition);box-shadow:0 4px 16px rgba(232,160,32,0.35);margin-top:4px;}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(232,160,32,0.45);}
+.btn-exit{width:100%;padding:11px;background:transparent;border:1px solid rgba(255,255,255,0.16);border-radius:9px;color:rgba(255,255,255,0.65);font-size:13px;cursor:pointer;transition:var(--transition);margin-top:9px;}
+.btn-exit:hover{border-color:rgba(255,255,255,0.38);color:#fff;}
+.login-error{background:rgba(192,57,43,0.18);border:1px solid rgba(192,57,43,0.38);border-radius:8px;padding:9px 13px;color:#ffaaaa;font-size:12.5px;margin-bottom:14px;display:none;}
+.login-divider{height:1px;background:rgba(255,255,255,0.10);margin:22px 0;}
+.login-footer{text-align:center;margin-top:24px;font-size:11px;color:rgba(255,255,255,0.28);}
+
+/* ===== SOCIETY SELECTION SCREEN ===== */
+#societySelectScreen{min-height:100vh;background:linear-gradient(135deg,#0f2540 0%,#1a3a5c 45%,#1a6fa8 100%);display:none;align-items:center;justify-content:center;position:fixed;inset:0;z-index:9998;}
+.soc-select-card{background:#fff;border-radius:20px;padding:0;width:580px;max-width:95vw;box-shadow:var(--shadow-lg);overflow:hidden;}
+.soc-select-header{background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:28px 32px;color:#fff;}
+.soc-select-header h2{font-size:20px;font-weight:800;margin-bottom:4px;}
+.soc-select-header p{font-size:12.5px;opacity:0.7;}
+.soc-select-body{padding:24px 28px;}
+.soc-select-search{display:flex;align-items:center;gap:10px;background:var(--content-bg);border:1.5px solid var(--border-color);border-radius:9px;padding:0 14px;margin-bottom:16px;}
+.soc-select-search i{color:var(--text-muted);font-size:13px;}
+.soc-select-search input{border:none;background:transparent;padding:11px 8px;font-size:13px;outline:none;width:100%;color:var(--text-primary);}
+.soc-list{max-height:340px;overflow-y:auto;}
+.soc-list::-webkit-scrollbar{width:4px;}
+.soc-list::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:2px;}
+.soc-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;cursor:pointer;transition:var(--transition);border:1.5px solid transparent;margin-bottom:6px;}
+.soc-item:hover{background:rgba(37,99,168,0.06);border-color:rgba(37,99,168,0.18);}
+.soc-item.selected{background:rgba(37,99,168,0.08);border-color:var(--primary-light);}
+.soc-item-icon{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--primary-light),var(--primary));display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;}
+.soc-item-name{font-size:14.5px;font-weight:700;color:var(--text-primary);}
+.soc-item-meta{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.soc-item-badge{margin-left:auto;flex-shrink:0;}
+.soc-select-footer{padding:18px 28px 24px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--border-color);}
+.soc-select-empty{text-align:center;padding:40px 20px;color:var(--text-muted);}
+.soc-select-empty i{font-size:36px;margin-bottom:12px;display:block;}
+
+/* ===== MAIN APP ===== */
+#mainApp{display:none;min-height:100vh;}
+
+/* ===== SIDEBAR ===== */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-width);background:var(--sidebar-bg);z-index:1000;display:flex;flex-direction:column;overflow:hidden;}
+.sidebar-header{padding:16px 18px 14px;border-bottom:1px solid rgba(255,255,255,0.06);flex-shrink:0;}
+.sidebar-brand{display:flex;align-items:center;gap:10px;}
+.sidebar-brand-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sidebar-brand-icon i{color:#fff;font-size:15px;}
+.sidebar-brand h2{font-size:13px;font-weight:700;color:#fff;line-height:1.25;}
+.sidebar-brand p{font-size:10px;color:rgba(255,255,255,0.36);text-transform:uppercase;letter-spacing:0.5px;margin-top:1px;}
+
+/* Current Society Panel in Sidebar */
+.sidebar-society-panel{margin:10px 10px 2px;background:rgba(37,99,168,0.18);border:1px solid rgba(37,99,168,0.35);border-radius:9px;padding:10px 12px;cursor:pointer;transition:var(--transition);}
+.sidebar-society-panel:hover{background:rgba(37,99,168,0.28);}
+.ssp-label{font-size:10px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:3px;}
+.ssp-name{font-size:13px;font-weight:700;color:#fff;line-height:1.2;}
+.ssp-fy{font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;}
+.ssp-switch{font-size:10px;color:var(--accent);margin-top:5px;display:flex;align-items:center;gap:4px;}
+
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0 8px;}
+.sidebar-nav::-webkit-scrollbar{width:2px;}
+.sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:1px;}
+.nav-group{margin-bottom:2px;}
+.nav-group-label{font-size:10px;color:rgba(255,255,255,0.26);font-weight:700;text-transform:uppercase;letter-spacing:1.1px;padding:10px 18px 4px;}
+.nav-item{margin:1px 8px;}
+.nav-link-erp{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:7px;color:var(--sidebar-text);text-decoration:none;font-size:13px;font-weight:500;transition:var(--transition);cursor:pointer;position:relative;user-select:none;}
+.nav-link-erp .nav-icon{width:17px;text-align:center;font-size:12.5px;flex-shrink:0;}
+.nav-link-erp:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.nav-link-erp.active{background:var(--sidebar-active);color:#fff;box-shadow:0 2px 8px rgba(37,99,168,0.30);}
+.nav-link-erp .nav-shortcut{margin-left:auto;font-size:10px;color:rgba(255,255,255,0.28);background:rgba(255,255,255,0.07);padding:1px 5px;border-radius:3px;}
+.nav-link-erp.active .nav-shortcut{color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.12);}
+.sidebar-footer{padding:12px 14px;border-top:1px solid rgba(255,255,255,0.06);flex-shrink:0;}
+.user-info-bar{display:flex;align-items:center;gap:10px;}
+.user-avatar{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--primary-light),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.user-name{font-size:12.5px;font-weight:600;color:#fff;}
+.user-role{font-size:10.5px;color:rgba(255,255,255,0.38);}
+.sidebar-logout{margin-left:auto;width:28px;height:28px;border-radius:6px;border:none;background:rgba(255,255,255,0.06);cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.45);font-size:12px;transition:var(--transition);}
+.sidebar-logout:hover{background:rgba(192,57,43,0.25);color:#ff9999;}
+
+/* ===== HEADER ===== */
+.main-header{position:fixed;top:0;left:var(--sidebar-width);right:0;height:var(--header-height);background:var(--header-bg);border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:999;box-shadow:0 1px 5px rgba(26,58,92,0.05);}
+.header-left{display:flex;align-items:center;gap:14px;}
+.header-society-badge{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;transition:var(--transition);box-shadow:0 2px 8px rgba(26,58,92,0.15);}
+.header-society-badge:hover{box-shadow:0 4px 14px rgba(26,58,92,0.25);}
+.header-society-badge .soc-icon{font-size:12px;opacity:0.8;}
+.header-society-name{font-size:13px;font-weight:700;line-height:1.2;}
+.header-society-fy{font-size:10px;opacity:0.65;margin-top:1px;}
+.header-f8-hint{font-size:10px;opacity:0.5;background:rgba(255,255,255,0.12);padding:1px 5px;border-radius:3px;margin-left:4px;}
+.page-title-wrap{padding-left:14px;border-left:1px solid var(--border-color);}
+.page-title{font-size:16px;font-weight:800;color:var(--text-primary);}
+.page-subtitle{font-size:11px;color:var(--text-muted);margin-top:1px;}
+.header-right{display:flex;align-items:center;gap:7px;}
+.hdr-btn{width:34px;height:34px;border-radius:7px;border:1px solid var(--border-color);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:13px;transition:var(--transition);position:relative;}
+.hdr-btn:hover{background:var(--content-bg);border-color:var(--primary-light);color:var(--primary);}
+.notif-dot{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--danger);color:#fff;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+.header-user{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:7px;border:1px solid var(--border-color);cursor:pointer;transition:var(--transition);}
+.header-user:hover{background:var(--content-bg);}
+.header-user-name{font-size:12.5px;font-weight:600;color:var(--text-primary);}
+.header-user-role{font-size:10px;color:var(--text-muted);}
+
+/* ===== MAIN CONTENT ===== */
+.main-content{margin-left:var(--sidebar-width);margin-top:var(--header-height);padding:22px;min-height:calc(100vh - var(--header-height));}
+
+/* ===== MODULE SCREENS ===== */
+.module-screen{display:none;}
+.module-screen.active{display:block;}
+
+/* ===== CARDS ===== */
+.card-erp{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--border-color);box-shadow:var(--shadow);overflow:hidden;}
+.card-header-erp{padding:14px 18px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;background:#fff;}
+.card-title-erp{font-size:13.5px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px;}
+.card-title-erp i{color:var(--primary-light);}
+.card-body-erp{padding:18px;}
+
+/* ===== STAT CARDS ===== */
+.stat-card{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--border-color);padding:18px;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:14px;transition:var(--transition);position:relative;overflow:hidden;}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.blue::before{background:linear-gradient(90deg,var(--primary-light),#4a90d9);}
+.stat-card.gold::before{background:linear-gradient(90deg,var(--accent),#f0c060);}
+.stat-card.green::before{background:linear-gradient(90deg,var(--success),#2ecc71);}
+.stat-card.red::before{background:linear-gradient(90deg,var(--danger),#e74c3c);}
+.stat-card.purple::before{background:linear-gradient(90deg,#7c3aed,#a78bfa);}
+.stat-card.teal::before{background:linear-gradient(90deg,#0d9488,#2dd4bf);}
+.stat-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.stat-icon.blue{background:rgba(37,99,168,0.10);color:var(--primary-light);}
+.stat-icon.gold{background:rgba(232,160,32,0.10);color:var(--accent);}
+.stat-icon.green{background:rgba(26,122,74,0.10);color:var(--success);}
+.stat-icon.red{background:rgba(192,57,43,0.10);color:var(--danger);}
+.stat-icon.purple{background:rgba(124,58,237,0.10);color:#7c3aed;}
+.stat-icon.teal{background:rgba(13,148,136,0.10);color:#0d9488;}
+.stat-value{font-size:24px;font-weight:800;color:var(--text-primary);line-height:1.1;}
+.stat-label{font-size:11px;color:var(--text-muted);font-weight:500;margin-top:4px;text-transform:uppercase;letter-spacing:0.4px;}
+
+/* ===== TABLES ===== */
+.table-erp{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;}
+.table-erp thead tr th{background:var(--content-bg);color:var(--text-secondary);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:9px 13px;border-bottom:2px solid var(--border-color);white-space:nowrap;}
+.table-erp tbody tr td{padding:10px 13px;border-bottom:1px solid var(--border-color);color:var(--text-primary);vertical-align:middle;}
+.table-erp tbody tr:last-child td{border-bottom:none;}
+.table-erp tbody tr:hover td{background:rgba(37,99,168,0.025);}
+.table-wrap{overflow-x:auto;}
+
+/* ===== BADGES ===== */
+.badge-erp{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.badge-erp.success{background:rgba(26,122,74,0.11);color:var(--success);}
+.badge-erp.danger{background:rgba(192,57,43,0.11);color:var(--danger);}
+.badge-erp.warning{background:rgba(230,126,34,0.11);color:var(--warning);}
+.badge-erp.info{background:rgba(26,111,168,0.11);color:var(--info);}
+.badge-erp.primary{background:rgba(37,99,168,0.11);color:var(--primary-light);}
+
+/* ===== FORMS ===== */
+.form-label-erp{font-size:11.5px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px;}
+.form-control-erp{width:100%;padding:9px 11px;border:1.5px solid var(--border-color);border-radius:var(--radius-sm);font-size:13px;color:var(--text-primary);background:#fff;outline:none;transition:var(--transition);}
+.form-control-erp:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(37,99,168,0.09);}
+.form-control-erp:disabled{background:var(--content-bg);color:var(--text-muted);}
+select.form-control-erp{cursor:pointer;}
+textarea.form-control-erp{resize:vertical;}
+
+/* ===== BUTTONS ===== */
+.btn-erp{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition);border:none;white-space:nowrap;}
+.btn-primary-erp{background:var(--primary-light);color:#fff;}
+.btn-primary-erp:hover{background:var(--primary);box-shadow:0 3px 10px rgba(37,99,168,0.25);}
+.btn-success-erp{background:var(--success);color:#fff;}
+.btn-success-erp:hover{background:#157a3c;}
+.btn-danger-erp{background:var(--danger);color:#fff;}
+.btn-danger-erp:hover{background:#a93226;}
+.btn-warning-erp{background:var(--warning);color:#fff;}
+.btn-warning-erp:hover{background:#d35400;}
+.btn-outline-erp{background:#fff;color:var(--primary-light);border:1.5px solid var(--border-color);}
+.btn-outline-erp:hover{border-color:var(--primary-light);background:rgba(37,99,168,0.04);}
+.btn-sm-erp{padding:5px 9px;font-size:11.5px;}
+.btn-gold-erp{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;}
+.btn-gold-erp:hover{box-shadow:0 4px 12px rgba(232,160,32,0.35);}
+
+/* ===== MODAL ===== */
+.modal-erp-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:8000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+.modal-erp-overlay.show{display:flex;}
+.modal-erp{background:#fff;border-radius:var(--radius-lg);width:680px;max-width:95vw;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-lg);position:relative;}
+.modal-erp.modal-lg{width:860px;}
+.modal-erp.modal-sm{width:440px;}
+.modal-erp.modal-xs{width:360px;}
+.modal-header-erp{padding:18px 22px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.modal-title-erp{font-size:15px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:9px;}
+.modal-title-erp i{color:var(--primary-light);}
+.modal-close{width:30px;height:30px;border-radius:7px;border:none;background:var(--content-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px;transition:var(--transition);}
+.modal-close:hover{background:#fce8e6;color:var(--danger);}
+.modal-body-erp{padding:22px;}
+.modal-footer-erp{padding:14px 22px;border-top:1px solid var(--border-color);display:flex;gap:9px;justify-content:flex-end;background:var(--content-bg);border-radius:0 0 var(--radius-lg) var(--radius-lg);}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;top:72px;right:18px;z-index:9900;display:flex;flex-direction:column;gap:7px;}
+.toast-erp{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:9px;background:#fff;box-shadow:var(--shadow-lg);border-left:4px solid;min-width:280px;animation:slideInR 0.28s ease;font-size:13px;}
+@keyframes slideInR{from{transform:translateX(80px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+.toast-erp.success{border-color:var(--success);}
+.toast-erp.success i{color:var(--success);}
+.toast-erp.error{border-color:var(--danger);}
+.toast-erp.error i{color:var(--danger);}
+.toast-erp.info{border-color:var(--info);}
+.toast-erp.info i{color:var(--info);}
+.toast-erp.warning{border-color:var(--warning);}
+.toast-erp.warning i{color:var(--warning);}
+
+/* ===== SECTION HEADER ===== */
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;}
+.section-title{font-size:20px;font-weight:800;color:var(--text-primary);}
+.section-subtitle{font-size:12.5px;color:var(--text-muted);margin-top:2px;}
+.page-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.search-box{display:flex;align-items:center;background:#fff;border:1.5px solid var(--border-color);border-radius:7px;padding:0 11px;transition:var(--transition);}
+.search-box:focus-within{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(37,99,168,0.09);}
+.search-box i{color:var(--text-muted);font-size:12px;}
+.search-box input{border:none;outline:none;padding:8px;font-size:13px;width:190px;}
+
+/* ===== CHART ===== */
+.chart-container{position:relative;height:230px;}
+
+/* ===== EMPTY STATE ===== */
+.empty-state{text-align:center;padding:50px 20px;}
+.empty-state i{font-size:44px;color:var(--border-color);margin-bottom:14px;}
+.empty-state h4{font-size:15px;color:var(--text-secondary);font-weight:600;margin-bottom:5px;}
+.empty-state p{font-size:12.5px;color:var(--text-muted);}
+
+/* ===== PLACEHOLDER MODULE ===== */
+.placeholder-module{display:flex;align-items:center;justify-content:center;min-height:380px;}
+.placeholder-inner{text-align:center;}
+.placeholder-icon{width:88px;height:88px;border-radius:22px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:38px;}
+.placeholder-icon.whatsapp{background:rgba(37,211,102,0.12);color:#25D366;}
+.placeholder-icon.ai{background:rgba(124,58,237,0.12);color:#7c3aed;}
+.placeholder-icon.payment{background:rgba(26,122,74,0.12);color:var(--success);}
+.placeholder-inner h3{font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:7px;}
+.placeholder-inner p{color:var(--text-muted);font-size:13.5px;max-width:360px;margin:0 auto 20px;}
+.coming-soon-badge{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;border-radius:20px;padding:5px 16px;font-size:11.5px;font-weight:700;letter-spacing:0.7px;}
+
+/* ===== RATE MASTER (New Design) ===== */
+.rate-master-layout{display:grid;grid-template-columns:260px 1fr;gap:16px;}
+@media(max-width:768px){.rate-master-layout{grid-template-columns:1fr;}}
+.rate-member-list{border-right:1px solid var(--border-color);}
+.rate-member-item{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;transition:var(--transition);border-bottom:1px solid var(--border-color);}
+.rate-member-item:hover{background:rgba(37,99,168,0.04);}
+.rate-member-item.active{background:rgba(37,99,168,0.08);border-left:3px solid var(--primary-light);}
+.rate-member-item.active .rmi-name{color:var(--primary-light);font-weight:700;}
+.rmi-avatar{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--primary-light),var(--primary));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.rmi-name{font-size:13px;font-weight:600;color:var(--text-primary);}
+.rmi-flat{font-size:11px;color:var(--text-muted);}
+.rmi-amt{margin-left:auto;font-size:12px;font-weight:700;color:var(--success);}
+
+.comp-rate-grid{display:flex;flex-direction:column;gap:10px;}
+.comp-rate-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--content-bg);border-radius:8px;border:1.5px solid transparent;transition:var(--transition);}
+.comp-rate-row:hover{border-color:var(--border-color);}
+.comp-rate-row.enabled{background:rgba(37,99,168,0.05);border-color:rgba(37,99,168,0.20);}
+.comp-rate-check{width:18px;height:18px;border-radius:4px;border:2px solid var(--border-color);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition);}
+.comp-rate-check.checked{background:var(--primary-light);border-color:var(--primary-light);}
+.comp-rate-check.checked i{color:#fff;font-size:10px;}
+.comp-rate-name{font-size:13px;font-weight:600;color:var(--text-primary);flex:1;}
+.comp-rate-type{font-size:11px;color:var(--text-muted);margin-top:1px;}
+.comp-rate-input-wrap{position:relative;width:130px;flex-shrink:0;}
+.comp-rate-input-wrap span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-muted);font-weight:600;}
+.comp-rate-input{width:100%;padding:8px 10px 8px 22px;border:1.5px solid var(--border-color);border-radius:6px;font-size:13px;font-weight:700;color:var(--text-primary);outline:none;transition:var(--transition);}
+.comp-rate-input:focus{border-color:var(--primary-light);box-shadow:0 0 0 2px rgba(37,99,168,0.10);}
+.comp-rate-input:disabled{background:var(--content-bg);color:var(--text-muted);}
+
+/* ===== LEDGER ===== */
+.ledger-header{background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:10px;padding:20px 22px;color:#fff;margin-bottom:18px;}
+.ledger-header h4{font-size:16px;font-weight:700;margin-bottom:3px;}
+.ledger-header p{opacity:0.65;font-size:12.5px;}
+.ledger-balance{font-size:26px;font-weight:800;}
+.ledger-balance-label{font-size:11px;opacity:0.55;text-transform:uppercase;letter-spacing:0.5px;margin-top:3px;}
+
+/* ===== DEFAULTER TABS ===== */
+.defaulter-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.defaulter-tab{padding:7px 16px;border-radius:7px;cursor:pointer;font-size:12.5px;font-weight:600;border:1.5px solid var(--border-color);background:#fff;color:var(--text-secondary);transition:var(--transition);}
+.defaulter-tab.active{background:var(--primary-light);color:#fff;border-color:var(--primary-light);}
+
+/* ===== MISC ===== */
+.divider{height:1px;background:var(--border-color);margin:14px 0;}
+.bill-no{font-family:'Courier New',monospace;font-size:11.5px;font-weight:700;color:var(--primary-light);background:rgba(37,99,168,0.08);padding:2px 7px;border-radius:4px;}
+.form-row{display:grid;gap:14px;}
+.form-row.cols-2{grid-template-columns:1fr 1fr;}
+.form-row.cols-3{grid-template-columns:1fr 1fr 1fr;}
+.form-row.cols-4{grid-template-columns:1fr 1fr 1fr 1fr;}
+@media(max-width:600px){.form-row.cols-2,.form-row.cols-3,.form-row.cols-4{grid-template-columns:1fr;}}
+.mb-14{margin-bottom:14px;} .mb-18{margin-bottom:18px;} .mt-14{margin-top:14px;}
+.fw-700{font-weight:700;} .color-success{color:var(--success);} .color-danger{color:var(--danger);} .color-primary{color:var(--primary-light);}
+.highlight-row td{background:rgba(232,160,32,0.05)!important;}
+.main-footer{text-align:center;padding:13px 22px;border-top:1px solid var(--border-color);font-size:11px;color:var(--text-muted);background:#fff;margin-top:22px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-brand-icon"><i class="fas fa-building-columns"></i></div>
+      <h1>PrimeServe Society ERP</h1>
+      <p>PrimeServe Tech Enterprises</p>
+    </div>
+    <div class="login-divider"></div>
+    <div class="login-error" id="loginError"><i class="fas fa-circle-exclamation"></i> <span id="loginErrMsg">Invalid credentials.</span></div>
+    <div class="mb-14">
+      <div class="login-label">User ID</div>
+      <div class="login-input-wrap"><i class="fas fa-user"></i><input type="text" class="login-input" id="loginUser" placeholder="Enter User ID" value="admin"></div>
+    </div>
+    <div class="mb-14">
+      <div class="login-label">Password</div>
+      <div class="login-input-wrap"><i class="fas fa-lock"></i><input type="password" class="login-input" id="loginPass" placeholder="Enter Password" value="admin123"></div>
+    </div>
+    <button class="btn-login" onclick="doLogin()"><i class="fas fa-right-to-bracket"></i> &nbsp;Sign In to ERP</button>
+    <button class="btn-exit" onclick="doExit()"><i class="fas fa-power-off"></i> &nbsp;Exit Application</button>
+    <div class="login-footer">Version 1.0 &nbsp;|&nbsp; © 2025 PrimeServe Tech Enterprises</div>
+  </div>
+</div>
+
+<!-- ===================== SOCIETY SELECTION SCREEN ===================== -->
+<div id="societySelectScreen" style="display:none;align-items:center;justify-content:center;position:fixed;inset:0;z-index:9998;background:linear-gradient(135deg,#0f2540 0%,#1a3a5c 45%,#1a6fa8 100%);">
+  <div class="soc-select-card">
+    <div class="soc-select-header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="fas fa-city"></i></div>
+        <div>
+          <h2>Select Society</h2>
+          <p>Choose the society you want to work in</p>
+        </div>
+      </div>
+    </div>
+    <div class="soc-select-body">
+      <div class="soc-select-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="socSelectSearch" placeholder="Search society by name..." oninput="filterSocSelectList()">
+      </div>
+      <div class="soc-list" id="socSelectList"></div>
+    </div>
+    <div class="soc-select-footer">
+      <button class="btn-erp btn-outline-erp" onclick="doLogout()" style="font-size:13px"><i class="fas fa-arrow-left"></i> Back to Login</button>
+      <button class="btn-erp btn-gold-erp" id="socSelectBtn" onclick="confirmSocietySelection()" disabled><i class="fas fa-check"></i> Enter Society</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="mainApp">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon"><i class="fas fa-building-columns"></i></div>
+        <div>
+          <h2>PrimeServe ERP</h2>
+          <p>Society Management</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Society Panel in Sidebar -->
+    <div class="sidebar-society-panel" onclick="openSocietySwitch()" title="Click or press F8 to switch society">
+      <div class="ssp-label">Current Society</div>
+      <div class="ssp-name" id="ssp-name">—</div>
+      <div class="ssp-fy" id="ssp-fy">FY 2025-26</div>
+      <div class="ssp-switch"><i class="fas fa-repeat"></i> Press F8 to switch</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Main</div>
+        <div class="nav-item"><div class="nav-link-erp active" id="nav-dashboard" onclick="showModule('dashboard')"><span class="nav-icon"><i class="fas fa-gauge-high"></i></span> Dashboard</div></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Masters</div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-societyMaster" onclick="showModule('societyMaster')"><span class="nav-icon"><i class="fas fa-city"></i></span> Society Master</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-componentMaster" onclick="showModule('componentMaster')"><span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span> Component Master</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-memberMaster" onclick="showModule('memberMaster')"><span class="nav-icon"><i class="fas fa-users"></i></span> Member Master</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-rateMaster" onclick="showModule('rateMaster')"><span class="nav-icon"><i class="fas fa-tags"></i></span> Rate Master</div></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Transactions</div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-billGenerator" onclick="showModule('billGenerator')"><span class="nav-icon"><i class="fas fa-file-invoice"></i></span> Bill Generator</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-receiptEntry" onclick="showModule('receiptEntry')"><span class="nav-icon"><i class="fas fa-receipt"></i></span> Receipt Entry</div></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Reports</div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-memberLedger" onclick="showModule('memberLedger')"><span class="nav-icon"><i class="fas fa-book-open"></i></span> Member Ledger</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-outstandingReport" onclick="showModule('outstandingReport')"><span class="nav-icon"><i class="fas fa-hourglass-half"></i></span> Outstanding Report</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-defaulterReport" onclick="showModule('defaulterReport')"><span class="nav-icon"><i class="fas fa-triangle-exclamation"></i></span> Defaulter Report</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-collectionReport" onclick="showModule('collectionReport')"><span class="nav-icon"><i class="fas fa-chart-bar"></i></span> Collection Report</div></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Utilities</div>
+        <div class="nav-item"><div class="nav-link-erp" onclick="openSocietySwitch()"><span class="nav-icon"><i class="fas fa-repeat"></i></span> Change Society <span class="nav-shortcut">F8</span></div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-backup" onclick="showModule('backup')"><span class="nav-icon"><i class="fas fa-database"></i></span> Backup</div></div>
+        <div class="nav-item"><div class="nav-link-erp" id="nav-settings" onclick="showModule('settings')"><span class="nav-icon"><i class="fas fa-gear"></i></span> Settings</div></div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info-bar">
+        <div class="user-avatar" id="sidebarAvatar">AD</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">Admin</div>
+          <div class="user-role" id="sidebarUserRole">System Administrator</div>
+        </div>
+        <button class="sidebar-logout" onclick="doLogout()" title="Logout"><i class="fas fa-right-from-bracket"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="header-left">
+      <div class="header-society-badge" onclick="openSocietySwitch()" title="Press F8 to switch society">
+        <span class="soc-icon"><i class="fas fa-building"></i></span>
+        <div>
+          <div class="header-society-name" id="headerSocName">—</div>
+          <div class="header-society-fy" id="headerFY">FY 2025-26 &nbsp;<span class="header-f8-hint">F8</span></div>
+        </div>
+      </div>
+      <div class="page-title-wrap">
+        <div class="page-title" id="headerPageTitle">Dashboard</div>
+        <div class="page-subtitle" id="headerPageSubtitle">Overview</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="hdr-btn" title="Notifications"><i class="fas fa-bell"></i><span class="notif-dot">3</span></div>
+      <div class="hdr-btn" title="Refresh" onclick="refreshCurrentModule()"><i class="fas fa-rotate-right"></i></div>
+      <div class="header-user" onclick="doLogout()">
+        <div class="user-avatar" id="headerAvatar" style="width:28px;height:28px;font-size:11px">AD</div>
+        <div>
+          <div class="header-user-name" id="headerUserName">Admin</div>
+          <div class="header-user-role">Logout</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ========== DASHBOARD ========== -->
+    <div class="module-screen active" id="mod-dashboard">
+      <div class="section-header">
+        <div><div class="section-title">Executive Dashboard</div><div class="section-subtitle" id="dashSocSubtitle">Loading...</div></div>
+        <div class="page-tools"><button class="btn-erp btn-outline-erp" onclick="refreshDashboard()"><i class="fas fa-rotate-right"></i> Refresh</button></div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-2"><div class="stat-card blue"><div class="stat-icon blue"><i class="fas fa-door-open"></i></div><div><div class="stat-value" id="dash-flats">0</div><div class="stat-label">Total Flats</div></div></div></div>
+        <div class="col-6 col-lg-2"><div class="stat-card gold"><div class="stat-icon gold"><i class="fas fa-puzzle-piece"></i></div><div><div class="stat-value" id="dash-comps">0</div><div class="stat-label">Components</div></div></div></div>
+        <div class="col-6 col-lg-2"><div class="stat-card green"><div class="stat-icon green"><i class="fas fa-file-invoice-dollar"></i></div><div><div class="stat-value" id="dash-billing">₹0</div><div class="stat-label">Total Billing</div></div></div></div>
+        <div class="col-6 col-lg-2"><div class="stat-card teal"><div class="stat-icon teal"><i class="fas fa-sack-dollar"></i></div><div><div class="stat-value" id="dash-collection">₹0</div><div class="stat-label">Collection</div></div></div></div>
+        <div class="col-6 col-lg-2"><div class="stat-card red"><div class="stat-icon red"><i class="fas fa-hourglass-half"></i></div><div><div class="stat-value" id="dash-outstanding">₹0</div><div class="stat-label">Outstanding</div></div></div></div>
+        <div class="col-6 col-lg-2"><div class="stat-card purple"><div class="stat-icon purple"><i class="fas fa-user-xmark"></i></div><div><div class="stat-value" id="dash-defaulters">0</div><div class="stat-label">Defaulters</div></div></div></div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-8">
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-chart-line"></i> Monthly Collection Trend</div><span class="badge-erp info">Last 6 Months</span></div>
+            <div class="card-body-erp"><div class="chart-container"><canvas id="chartCollectionTrend"></canvas></div></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-chart-pie"></i> Collection vs Outstanding</div></div>
+            <div class="card-body-erp"><div class="chart-container"><canvas id="chartPie"></canvas></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-7">
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-clock-rotate-left"></i> Recent Receipts</div><button class="btn-erp btn-outline-erp btn-sm-erp" onclick="showModule('receiptEntry')"><i class="fas fa-arrow-right"></i> All</button></div>
+            <div class="card-body-erp" style="padding:0"><div class="table-wrap"><table class="table-erp"><thead><tr><th>Receipt No.</th><th>Date</th><th>Flat</th><th>Owner</th><th>Amount</th><th>Mode</th></tr></thead><tbody id="dashRecentBody"></tbody></table></div></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-triangle-exclamation"></i> Top Defaulters</div></div>
+            <div class="card-body-erp" id="dashDefaulterList" style="padding:0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SOCIETY MASTER ========== -->
+    <div class="module-screen" id="mod-societyMaster">
+      <div class="section-header">
+        <div><div class="section-title">Society Master</div><div class="section-subtitle">Manage cooperative housing societies</div></div>
+        <div class="page-tools">
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search..." id="societySearch" oninput="renderSocietyTable()"></div>
+          <button class="btn-erp btn-primary-erp" onclick="openSocietyModal()"><i class="fas fa-plus"></i> New Society</button>
+        </div>
+      </div>
+      <div class="card-erp"><div class="card-body-erp" style="padding:0"><div class="table-wrap">
+        <table class="table-erp"><thead><tr><th>Society ID</th><th>Society Name</th><th>Reg. No.</th><th>Contact Person</th><th>Mobile</th><th>Billing Freq.</th><th>Interest</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="societyTableBody"></tbody></table>
+      </div></div></div>
+    </div>
+
+    <!-- ========== COMPONENT MASTER ========== -->
+    <div class="module-screen" id="mod-componentMaster">
+      <div class="section-header">
+        <div><div class="section-title">Component Master</div><div class="section-subtitle" id="compMasterSubtitle">Billing components for current society</div></div>
+        <div class="page-tools">
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search..." id="compSearch" oninput="renderCompTable()"></div>
+          <button class="btn-erp btn-primary-erp" onclick="openCompModal()"><i class="fas fa-plus"></i> New Component</button>
+        </div>
+      </div>
+      <div class="card-erp"><div class="card-body-erp" style="padding:0"><div class="table-wrap">
+        <table class="table-erp"><thead><tr><th>Code</th><th>Component Name</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="compTableBody"></tbody></table>
+      </div></div></div>
+    </div>
+
+    <!-- ========== MEMBER MASTER ========== -->
+    <div class="module-screen" id="mod-memberMaster">
+      <div class="section-header">
+        <div><div class="section-title">Member Master</div><div class="section-subtitle" id="memberMasterSubtitle">Flat owners of current society</div></div>
+        <div class="page-tools">
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search members..." id="memberSearch" oninput="renderMemberTable()"></div>
+          <button class="btn-erp btn-primary-erp" onclick="openMemberModal()"><i class="fas fa-plus"></i> New Member</button>
+        </div>
+      </div>
+      <div class="card-erp"><div class="card-body-erp" style="padding:0"><div class="table-wrap">
+        <table class="table-erp"><thead><tr><th>Member ID</th><th>Flat No.</th><th>Owner Name</th><th>Mobile</th><th>Area (Sq.Ft)</th><th>Opening Bal.</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="memberTableBody"></tbody></table>
+      </div></div></div>
+    </div>
+
+    <!-- ========== RATE MASTER (New Design) ========== -->
+    <div class="module-screen" id="mod-rateMaster">
+      <div class="section-header">
+        <div><div class="section-title">Rate Master</div><div class="section-subtitle" id="rateMasterSubtitle">Configure component rates for each flat</div></div>
+        <div class="page-tools">
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search flat / member..." id="rateSearch" oninput="filterRateMemberList()"></div>
+          <button class="btn-erp btn-success-erp" id="ratesSaveBtn" onclick="saveAllRates()" style="display:none"><i class="fas fa-save"></i> Save Rates</button>
+        </div>
+      </div>
+      <div class="card-erp">
+        <div style="display:grid;grid-template-columns:270px 1fr;min-height:420px;">
+          <!-- Member List -->
+          <div style="border-right:1px solid var(--border-color);">
+            <div style="padding:12px 14px;border-bottom:1px solid var(--border-color);background:var(--content-bg);">
+              <div style="font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px">Select Flat / Member</div>
+            </div>
+            <div id="rateMemberListWrap" style="max-height:500px;overflow-y:auto;"></div>
+          </div>
+          <!-- Component Rate Entry -->
+          <div>
+            <div style="padding:12px 18px;border-bottom:1px solid var(--border-color);background:var(--content-bg);display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px" id="rateCompHeader">Select a flat to configure rates</div>
+              <div id="ratePeriod" style="display:none">
+                <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+                  <span style="color:var(--text-muted);">Effective From:</span>
+                  <input type="date" id="rateFromDate" class="form-control-erp" style="width:160px;padding:5px 8px;font-size:12px;">
+                </div>
+              </div>
+            </div>
+            <div id="rateCompGrid" style="padding:16px 18px;">
+              <div class="empty-state" style="padding:60px 20px"><i class="fas fa-tags"></i><h4>Select a Flat</h4><p>Choose a flat from the left panel to configure its billing rates</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== BILL GENERATOR ========== -->
+    <div class="module-screen" id="mod-billGenerator">
+      <div class="section-header">
+        <div><div class="section-title">Bill Generator</div><div class="section-subtitle" id="billGenSubtitle">Generate maintenance bills</div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-sliders"></i> Bill Parameters</div></div>
+            <div class="card-body-erp">
+              <div class="mb-14"><div class="form-label-erp">Billing Type *</div><select class="form-control-erp" id="bgType"><option>Monthly</option><option>Quarterly</option><option>Half Yearly</option><option>Yearly</option></select></div>
+              <div class="mb-14"><div class="form-label-erp">Bill Date *</div><input type="date" class="form-control-erp" id="bgBillDate"></div>
+              <div class="mb-14"><div class="form-label-erp">Bill Period</div><div class="form-row cols-2"><div><input type="date" class="form-control-erp" id="bgFromDate"></div><div><input type="date" class="form-control-erp" id="bgToDate"></div></div></div>
+              <div class="mb-14"><div class="form-label-erp">Due Date</div><input type="date" class="form-control-erp" id="bgDueDate"></div>
+              <div class="mb-14"><div class="form-label-erp">Remarks</div><input type="text" class="form-control-erp" id="bgRemarks" placeholder="Optional"></div>
+              <button class="btn-erp btn-primary-erp" style="width:100%" onclick="previewBills()"><i class="fas fa-eye"></i> Preview Bills</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card-erp mb-3">
+            <div class="card-header-erp">
+              <div class="card-title-erp"><i class="fas fa-list-check"></i> Bill Preview</div>
+              <div id="bgPreviewActions" style="display:none"><button class="btn-erp btn-success-erp" onclick="generateBills()"><i class="fas fa-check"></i> Confirm & Generate</button></div>
+            </div>
+            <div class="card-body-erp" style="padding:0"><div class="table-wrap">
+              <table class="table-erp"><thead><tr><th>Flat No.</th><th>Owner Name</th><th>Components</th><th>Amount</th><th>Due Date</th></tr></thead>
+              <tbody id="bgPreviewBody"><tr><td colspan="5"><div class="empty-state"><i class="fas fa-file-invoice"></i><h4>No Preview</h4><p>Set parameters and click Preview</p></div></td></tr></tbody></table>
+            </div></div>
+            <div style="padding:12px 18px;border-top:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;background:var(--content-bg);border-radius:0 0 var(--radius) var(--radius)">
+              <span style="font-size:12.5px;color:var(--text-muted)">Flats: <strong id="bgTotalFlats">0</strong></span>
+              <span style="font-size:14px;font-weight:800;color:var(--primary)">Total: <span id="bgTotalAmt">₹0</span></span>
+            </div>
+          </div>
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-history"></i> Generated Bills</div><div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search..." oninput="renderBillHistory(this.value)"></div></div>
+            <div class="card-body-erp" style="padding:0"><div class="table-wrap">
+              <table class="table-erp"><thead><tr><th>Bill No.</th><th>Date</th><th>Flat</th><th>Owner</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="billHistoryBody"></tbody></table>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== RECEIPT ENTRY ========== -->
+    <div class="module-screen" id="mod-receiptEntry">
+      <div class="section-header">
+        <div><div class="section-title">Receipt Entry</div><div class="section-subtitle" id="receiptSubtitle">Record payment receipts</div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-plus-circle"></i> New Receipt</div></div>
+            <div class="card-body-erp">
+              <div class="form-row cols-2 mb-14">
+                <div><div class="form-label-erp">Receipt No.</div><input type="text" class="form-control-erp" id="rcptNo" readonly></div>
+                <div><div class="form-label-erp">Receipt Date *</div><input type="date" class="form-control-erp" id="rcptDate"></div>
+              </div>
+              <div class="mb-14"><div class="form-label-erp">Flat Number *</div><select class="form-control-erp" id="rcptFlat" onchange="loadFlatOutstanding()"><option value="">-- Select Flat --</option></select></div>
+              <div id="rcptOwnerInfo" style="display:none" class="mb-14">
+                <div style="background:var(--content-bg);border-radius:8px;padding:11px;font-size:13px;border:1px solid var(--border-color)">
+                  <div class="fw-700" id="rcptOwnerName"></div>
+                  <div style="color:var(--text-muted);margin-top:3px">Outstanding: <span class="fw-700 color-danger" id="rcptOutstanding"></span></div>
+                </div>
+              </div>
+              <div class="mb-14"><div class="form-label-erp">Payment Mode *</div>
+                <select class="form-control-erp" id="rcptMode" onchange="toggleChequeFields()">
+                  <option>Cash</option><option>Cheque</option><option>NEFT</option><option>RTGS</option><option>UPI</option><option>Online</option>
+                </select>
+              </div>
+              <div id="chequeFields" style="display:none">
+                <div class="form-row cols-2 mb-14"><div><div class="form-label-erp">Cheque No.</div><input type="text" class="form-control-erp" id="rcptChequeNo"></div><div><div class="form-label-erp">Cheque Date</div><input type="date" class="form-control-erp" id="rcptChequeDate"></div></div>
+                <div class="mb-14"><div class="form-label-erp">Bank Name</div><input type="text" class="form-control-erp" id="rcptBankName"></div>
+              </div>
+              <div class="mb-14"><div class="form-label-erp">Amount (₹) *</div><input type="number" class="form-control-erp" id="rcptAmount" placeholder="0.00" min="0"></div>
+              <div class="mb-14"><div class="form-label-erp">Narration</div><input type="text" class="form-control-erp" id="rcptNarration" placeholder="Optional"></div>
+              <div class="form-row cols-2">
+                <button class="btn-erp btn-success-erp" onclick="saveReceipt()"><i class="fas fa-check"></i> Save Receipt</button>
+                <button class="btn-erp btn-outline-erp" onclick="clearReceiptForm()"><i class="fas fa-times"></i> Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card-erp">
+            <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-list"></i> Receipt Register</div><div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search..." oninput="renderReceiptTable(this.value)"></div></div>
+            <div class="card-body-erp" style="padding:0"><div class="table-wrap">
+              <table class="table-erp"><thead><tr><th>Receipt No.</th><th>Date</th><th>Flat</th><th>Owner</th><th>Mode</th><th>Amount</th><th></th></tr></thead>
+              <tbody id="receiptTableBody"></tbody></table>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== MEMBER LEDGER ========== -->
+    <div class="module-screen" id="mod-memberLedger">
+      <div class="section-header">
+        <div><div class="section-title">Member Ledger</div><div class="section-subtitle" id="ledgerSubtitle">Account statement with running balance</div></div>
+        <button class="btn-erp btn-outline-erp" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-5"><div class="form-label-erp">Flat Number</div><select class="form-control-erp" id="ledgerFlat"><option value="">-- Select Flat --</option></select></div>
+        <div class="col-md-3 d-flex align-items-end"><button class="btn-erp btn-primary-erp" style="width:100%" onclick="loadLedger()"><i class="fas fa-search"></i> View Ledger</button></div>
+      </div>
+      <div id="ledgerContent"></div>
+    </div>
+
+    <!-- ========== OUTSTANDING REPORT ========== -->
+    <div class="module-screen" id="mod-outstandingReport">
+      <div class="section-header">
+        <div><div class="section-title">Outstanding Report</div><div class="section-subtitle" id="osrSubtitle">Pending dues from flat owners</div></div>
+        <button class="btn-erp btn-outline-erp" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+      </div>
+      <div class="card-erp mb-3"><div class="card-body-erp"><div class="form-row cols-3">
+        <div><div class="form-label-erp">Flat Number</div><input type="text" class="form-control-erp" id="osrFlat" placeholder="All Flats"></div>
+        <div class="d-flex align-items-end" style="grid-column:span 2"><button class="btn-erp btn-primary-erp" onclick="loadOutstandingReport()"><i class="fas fa-search"></i> Generate Report</button></div>
+      </div></div></div>
+      <div class="card-erp">
+        <div class="card-body-erp" style="padding:0"><div class="table-wrap">
+          <table class="table-erp"><thead><tr><th>Flat No.</th><th>Owner Name</th><th>Mobile</th><th>Total Billed</th><th>Total Paid</th><th>Outstanding</th><th>Status</th></tr></thead>
+          <tbody id="osrBody"></tbody></table>
+        </div></div>
+        <div style="padding:12px 18px;border-top:1px solid var(--border-color);background:var(--content-bg);display:flex;justify-content:flex-end;border-radius:0 0 var(--radius) var(--radius)">
+          <span style="font-size:14px;font-weight:800;color:var(--primary)">Total Outstanding: <span id="osrTotal" class="color-danger">₹0</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== DEFAULTER REPORT ========== -->
+    <div class="module-screen" id="mod-defaulterReport">
+      <div class="section-header">
+        <div><div class="section-title">Defaulter Report</div><div class="section-subtitle" id="defSubtitle">Members with overdue payments</div></div>
+        <button class="btn-erp btn-outline-erp" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+      </div>
+      <div class="defaulter-tabs">
+        <div class="defaulter-tab active" onclick="loadDefaulters(3,this)">Above 3 Months</div>
+        <div class="defaulter-tab" onclick="loadDefaulters(6,this)">Above 6 Months</div>
+        <div class="defaulter-tab" onclick="loadDefaulters(12,this)">Above 12 Months</div>
+      </div>
+      <div class="card-erp"><div class="card-body-erp" style="padding:0"><div class="table-wrap">
+        <table class="table-erp"><thead><tr><th>#</th><th>Flat No.</th><th>Owner Name</th><th>Mobile</th><th>Outstanding (₹)</th><th>Pending Since</th><th>Days</th></tr></thead>
+        <tbody id="defaulterBody"></tbody></table>
+      </div></div></div>
+    </div>
+
+    <!-- ========== COLLECTION REPORT ========== -->
+    <div class="module-screen" id="mod-collectionReport">
+      <div class="section-header">
+        <div><div class="section-title">Collection Report</div><div class="section-subtitle" id="crSubtitle">Receipt-wise collection summary</div></div>
+        <button class="btn-erp btn-outline-erp" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+      </div>
+      <div class="card-erp mb-3"><div class="card-body-erp"><div class="form-row cols-4">
+        <div><div class="form-label-erp">From Date</div><input type="date" class="form-control-erp" id="crFromDate"></div>
+        <div><div class="form-label-erp">To Date</div><input type="date" class="form-control-erp" id="crToDate"></div>
+        <div class="d-flex align-items-end" style="grid-column:span 2"><button class="btn-erp btn-primary-erp" onclick="loadCollectionReport()"><i class="fas fa-search"></i> Generate</button></div>
+      </div></div></div>
+      <div class="card-erp">
+        <div class="card-body-erp" style="padding:0"><div class="table-wrap">
+          <table class="table-erp"><thead><tr><th>Receipt No.</th><th>Date</th><th>Flat</th><th>Owner</th><th>Mode</th><th>Amount (₹)</th></tr></thead>
+          <tbody id="crBody"></tbody></table>
+        </div></div>
+        <div style="padding:12px 18px;border-top:1px solid var(--border-color);background:var(--content-bg);display:flex;justify-content:space-between;align-items:center;border-radius:0 0 var(--radius) var(--radius)">
+          <span style="font-size:12.5px;color:var(--text-muted)">Receipts: <strong id="crCount">0</strong></span>
+          <span style="font-size:14px;font-weight:800;color:var(--primary)">Total: <span id="crTotal" class="color-success">₹0</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== BACKUP ========== -->
+    <div class="module-screen" id="mod-backup">
+      <div class="section-header"><div><div class="section-title">Backup & Restore</div><div class="section-subtitle">Protect your data with regular backups</div></div></div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card-erp"><div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-download"></i> Download Backup</div></div>
+          <div class="card-body-erp"><p style="font-size:13px;color:var(--text-muted);margin-bottom:18px">Download complete ERP data as JSON backup file.</p>
+          <button class="btn-erp btn-primary-erp" onclick="downloadBackup()"><i class="fas fa-download"></i> Download Backup</button></div></div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-erp"><div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-upload"></i> Restore Backup</div></div>
+          <div class="card-body-erp"><p style="font-size:13px;color:var(--text-muted);margin-bottom:18px"><strong class="color-danger">Warning:</strong> This will overwrite all current data.</p>
+          <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackup(event)">
+          <button class="btn-erp btn-warning-erp" onclick="document.getElementById('restoreFile').click()"><i class="fas fa-upload"></i> Choose File</button></div></div>
+        </div>
+        <div class="col-12"><div class="card-erp"><div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-info-circle"></i> Data Summary</div></div><div class="card-body-erp" id="backupSummary"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ========== SETTINGS ========== -->
+    <div class="module-screen" id="mod-settings">
+      <div class="section-header"><div><div class="section-title">Settings</div><div class="section-subtitle">Application preferences</div></div></div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card-erp"><div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-info-circle"></i> Application Info</div></div>
+          <div class="card-body-erp">
+            <table style="width:100%;font-size:13px;border-collapse:collapse">
+              <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:9px 0;color:var(--text-muted);width:40%">Product</td><td style="padding:9px 0;font-weight:600">PrimeServe Society ERP</td></tr>
+              <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:9px 0;color:var(--text-muted)">Developed By</td><td style="padding:9px 0;font-weight:600">PrimeServe Tech Enterprises</td></tr>
+              <tr style="border-bottom:1px solid var(--border-color)"><td style="padding:9px 0;color:var(--text-muted)">Version</td><td style="padding:9px 0;font-weight:600">1.0.0</td></tr>
+              <tr><td style="padding:9px 0;color:var(--text-muted)">Architecture</td><td style="padding:9px 0;font-weight:600">Multi-Society, Single HTML</td></tr>
+            </table>
+          </div></div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-erp"><div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-key"></i> Change Password</div></div>
+          <div class="card-body-erp">
+            <input type="password" class="form-control-erp mb-14" placeholder="Current Password">
+            <input type="password" class="form-control-erp mb-14" placeholder="New Password">
+            <input type="password" class="form-control-erp mb-14" placeholder="Confirm New Password">
+            <button class="btn-erp btn-primary-erp" onclick="toast('Password updated','success')"><i class="fas fa-save"></i> Update Password</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <footer class="main-footer" style="margin-left:var(--sidebar-width)">
+    PrimeServe Society ERP v1.0 &nbsp;|&nbsp; Developed by PrimeServe Tech Enterprises &nbsp;|&nbsp; © 2025 All Rights Reserved
+  </footer>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== SOCIETY SWITCH MODAL (F8) ===== -->
+<div class="modal-erp-overlay" id="societySwitchModal">
+  <div class="modal-erp modal-sm">
+    <div class="modal-header-erp">
+      <div class="modal-title-erp"><i class="fas fa-repeat"></i> Switch Society <span style="font-size:11px;color:var(--text-muted);margin-left:8px;font-weight:400">F8</span></div>
+      <button class="modal-close" onclick="closeModal('societySwitchModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body-erp" style="padding:14px 18px;">
+      <div class="soc-select-search" style="margin-bottom:12px">
+        <i class="fas fa-search"></i>
+        <input type="text" id="switchSocSearch" placeholder="Search society..." oninput="filterSwitchSocList()">
+      </div>
+      <div id="switchSocList" style="max-height:320px;overflow-y:auto;"></div>
+    </div>
+    <div class="modal-footer-erp">
+      <button class="btn-erp btn-outline-erp" onclick="closeModal('societySwitchModal')">Cancel</button>
+      <button class="btn-erp btn-gold-erp" id="switchSocConfirmBtn" onclick="confirmSwitchSociety()" disabled><i class="fas fa-check"></i> Switch</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SOCIETY MASTER MODAL ===== -->
+<div class="modal-erp-overlay" id="societyModal">
+  <div class="modal-erp">
+    <div class="modal-header-erp"><div class="modal-title-erp"><i class="fas fa-city"></i> <span id="societyModalTitle">New Society</span></div><button class="modal-close" onclick="closeModal('societyModal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body-erp">
+      <input type="hidden" id="sm_id">
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">Society ID</div><input type="text" class="form-control-erp" id="sm_societyId" readonly></div>
+        <div><div class="form-label-erp">Society Name *</div><input type="text" class="form-control-erp" id="sm_name" placeholder="e.g. Sai Laxmi CHS"></div>
+      </div>
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">Registration No.</div><input type="text" class="form-control-erp" id="sm_regNo"></div>
+        <div><div class="form-label-erp">Registration Date</div><input type="date" class="form-control-erp" id="sm_regDate"></div>
+      </div>
+      <div class="mb-14"><div class="form-label-erp">Address</div><textarea class="form-control-erp" id="sm_address" rows="2"></textarea></div>
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">Contact Person</div><input type="text" class="form-control-erp" id="sm_contactPerson"></div>
+        <div><div class="form-label-erp">Mobile</div><input type="tel" class="form-control-erp" id="sm_mobile"></div>
+      </div>
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">Email</div><input type="email" class="form-control-erp" id="sm_email"></div>
+        <div><div class="form-label-erp">Billing Frequency</div><select class="form-control-erp" id="sm_billingFreq"><option>Monthly</option><option>Quarterly</option><option>Half Yearly</option><option>Yearly</option></select></div>
+      </div>
+      <div class="form-row cols-3 mb-14">
+        <div><div class="form-label-erp">Due Days</div><input type="number" class="form-control-erp" id="sm_dueDays" value="15"></div>
+        <div><div class="form-label-erp">Interest</div><select class="form-control-erp" id="sm_interestApplicable" onchange="document.getElementById('sm_interestRate').disabled=this.value!=='Yes'"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+        <div><div class="form-label-erp">Interest Rate (%)</div><input type="number" class="form-control-erp" id="sm_interestRate" value="0" disabled></div>
+      </div>
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">WhatsApp</div><select class="form-control-erp" id="sm_whatsapp"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+        <div><div class="form-label-erp">Status</div><select class="form-control-erp" id="sm_status"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer-erp"><button class="btn-erp btn-outline-erp" onclick="closeModal('societyModal')">Cancel</button><button class="btn-erp btn-primary-erp" onclick="saveSociety()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+
+<!-- ===== COMPONENT MODAL ===== -->
+<div class="modal-erp-overlay" id="compModal">
+  <div class="modal-erp modal-xs">
+    <div class="modal-header-erp"><div class="modal-title-erp"><i class="fas fa-puzzle-piece"></i> <span id="compModalTitle">New Component</span></div><button class="modal-close" onclick="closeModal('compModal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body-erp">
+      <input type="hidden" id="comp_id">
+      <div class="mb-14"><div class="form-label-erp">Component Code *</div><input type="text" class="form-control-erp" id="comp_code" placeholder="e.g. MAINT"></div>
+      <div class="mb-14"><div class="form-label-erp">Component Name *</div><input type="text" class="form-control-erp" id="comp_name" placeholder="e.g. Maintenance Charges"></div>
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">Type</div><select class="form-control-erp" id="comp_type"><option>Fixed</option><option>Variable</option><option>Per Sq.Ft</option><option>Per Unit</option></select></div>
+        <div><div class="form-label-erp">Status</div><select class="form-control-erp" id="comp_status"><option>Active</option><option>Inactive</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer-erp"><button class="btn-erp btn-outline-erp" onclick="closeModal('compModal')">Cancel</button><button class="btn-erp btn-primary-erp" onclick="saveComponent()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+
+<!-- ===== MEMBER MODAL ===== -->
+<div class="modal-erp-overlay" id="memberModal">
+  <div class="modal-erp modal-lg">
+    <div class="modal-header-erp"><div class="modal-title-erp"><i class="fas fa-user"></i> <span id="memberModalTitle">New Member</span></div><button class="modal-close" onclick="closeModal('memberModal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body-erp">
+      <input type="hidden" id="mem_id">
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">Member ID</div><input type="text" class="form-control-erp" id="mem_memberId" readonly></div>
+        <div><div class="form-label-erp">Flat Number *</div><input type="text" class="form-control-erp" id="mem_flatNo" placeholder="e.g. A-101"></div>
+      </div>
+      <div class="form-row cols-2 mb-14">
+        <div><div class="form-label-erp">Owner Name *</div><input type="text" class="form-control-erp" id="mem_ownerName"></div>
+        <div><div class="form-label-erp">Property Type</div><select class="form-control-erp" id="mem_propType"><option>Residential</option><option>Commercial</option><option>Shop</option><option>Parking</option></select></div>
+      </div>
+      <div class="form-row cols-3 mb-14">
+        <div><div class="form-label-erp">Mobile</div><input type="tel" class="form-control-erp" id="mem_mobile"></div>
+        <div><div class="form-label-erp">WhatsApp</div><input type="tel" class="form-control-erp" id="mem_whatsapp"></div>
+        <div><div class="form-label-erp">Email</div><input type="email" class="form-control-erp" id="mem_email"></div>
+      </div>
+      <div class="form-row cols-3 mb-14">
+        <div><div class="form-label-erp">Area (Sq.Ft)</div><input type="number" class="form-control-erp" id="mem_area" min="0"></div>
+        <div><div class="form-label-erp">Opening Balance (₹)</div><input type="number" class="form-control-erp" id="mem_openingBal" value="0"></div>
+        <div><div class="form-label-erp">Opening Date</div><input type="date" class="form-control-erp" id="mem_openingDate"></div>
+      </div>
+      <div><div class="form-label-erp">Status</div><select class="form-control-erp" id="mem_status" style="width:auto"><option>Active</option><option>Inactive</option></select></div>
+    </div>
+    <div class="modal-footer-erp"><button class="btn-erp btn-outline-erp" onclick="closeModal('memberModal')">Cancel</button><button class="btn-erp btn-primary-erp" onclick="saveMember()"><i class="fas fa-save"></i> Save Member</button></div>
+  </div>
+</div>
+
+<!-- ===== CONFIRM MODAL ===== -->
+<div class="modal-erp-overlay" id="confirmModal">
+  <div class="modal-erp modal-xs">
+    <div class="modal-header-erp"><div class="modal-title-erp" style="color:var(--danger)"><i class="fas fa-triangle-exclamation"></i> Confirm Delete</div><button class="modal-close" onclick="closeModal('confirmModal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body-erp"><p style="font-size:13.5px" id="confirmMsg">Are you sure?</p></div>
+    <div class="modal-footer-erp"><button class="btn-erp btn-outline-erp" onclick="closeModal('confirmModal')">Cancel</button><button class="btn-erp btn-danger-erp" id="confirmOkBtn"><i class="fas fa-trash"></i> Delete</button></div>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// DATA LAYER
+// =====================================================
+const DB = {
+  _p:'psERP_',
+  get(k){try{return JSON.parse(localStorage.getItem(this._p+k))||[];}catch{return[];}},
+  set(k,d){localStorage.setItem(this._p+k,JSON.stringify(d));},
+  getObj(k){try{return JSON.parse(localStorage.getItem(this._p+k))||{};}catch{return{};}},
+  setObj(k,d){localStorage.setItem(this._p+k,JSON.stringify(d));},
+  getAll(){const r={};for(let k in localStorage)if(k.startsWith(this._p))r[k.replace(this._p,'')]=JSON.parse(localStorage.getItem(k));return r;},
+  setAll(d){for(let k in d)localStorage.setItem(this._p+k,JSON.stringify(d[k]));}
+};
+
+// =====================================================
+// GLOBAL SOCIETY CONTEXT — THE CORE SYSTEM
+// =====================================================
+const CTX = {
+  societyId: null,
+  societyName: null,
+  society: null,
+  set(soc) {
+    this.societyId = soc.societyId;
+    this.societyName = soc.name;
+    this.society = soc;
+    DB.setObj('lastSociety', { societyId: soc.societyId });
+    updateSocietyUI();
+  },
+  get() { return this.society; },
+  id() { return this.societyId; },
+  members() { return DB.get('members').filter(m=>m.societyId===this.societyId); },
+  components() { return DB.get('components').filter(c=>c.societyId===this.societyId && c.status==='Active'); },
+  bills() { return DB.get('bills').filter(b=>b.societyId===this.societyId); },
+  receipts() { return DB.get('receipts').filter(r=>r.societyId===this.societyId); },
+  rates() { return DB.get('rates').filter(r=>r.societyId===this.societyId); }
+};
+
+function updateSocietyUI() {
+  const name = CTX.societyName || '—';
+  const fy = getCurrentFY();
+  document.getElementById('headerSocName').textContent = name;
+  document.getElementById('headerFY').innerHTML = `FY ${fy} &nbsp;<span class="header-f8-hint">F8</span>`;
+  document.getElementById('ssp-name').textContent = name;
+  document.getElementById('ssp-fy').textContent = `Financial Year: ${fy}`;
+  document.title = `${name} — PrimeServe ERP`;
+  // Update subtitles in all modules
+  const subMap = {
+    dashSocSubtitle: `Society: ${name} | FY ${fy}`,
+    compMasterSubtitle: `Components for ${name}`,
+    memberMasterSubtitle: `Flat owners of ${name}`,
+    rateMasterSubtitle: `Configure component rates for ${name}`,
+    billGenSubtitle: `Generate bills for ${name}`,
+    receiptSubtitle: `Record payments for ${name}`,
+    ledgerSubtitle: `Account ledger — ${name}`,
+    osrSubtitle: `Outstanding dues — ${name}`,
+    defSubtitle: `Defaulters — ${name}`,
+    crSubtitle: `Collection summary — ${name}`
+  };
+  for(let id in subMap){const el=document.getElementById(id);if(el)el.textContent=subMap[id];}
+}
+
+function getCurrentFY() {
+  const now = new Date();
+  const yr = now.getFullYear();
+  return now.getMonth()>=3 ? `${yr}-${String(yr+1).slice(-2)}` : `${yr-1}-${String(yr).slice(-2)}`;
+}
+
+// =====================================================
+// DATES & MONEY UTILS
+// =====================================================
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(d){if(!d)return'-';const dt=new Date(d);if(isNaN(dt))return d;return`${String(dt.getDate()).padStart(2,'0')}-${MONTHS[dt.getMonth()]}-${dt.getFullYear()}`;}
+function todayISO(){return new Date().toISOString().split('T')[0];}
+function addDays(ds,n){const d=new Date(ds);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0];}
+function daysDiff(ds){return Math.floor((new Date()-new Date(ds))/86400000);}
+function fmtMoney(v){if(!v&&v!==0)return'₹0';return'₹'+Number(v).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});}
+function initials(name){return name?name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase():'??';}
+
+// =====================================================
+// ID GENERATORS
+// =====================================================
+function nextId(type){const c=DB.getObj('counters');c[type]=(c[type]||0)+1;DB.setObj('counters',c);return c[type];}
+function genSocietyId(){return'SOC'+String(nextId('society')).padStart(4,'0');}
+function genMemberId(){return'MEM'+String(nextId('member')).padStart(5,'0');}
+function genRateId(){return'RATE'+String(nextId('rate')).padStart(4,'0');}
+function genReceiptNo(){
+  const s=CTX.society;
+  const code=s?s.name.substring(0,3).toUpperCase():'GEN';
+  const fy=getCurrentFY().split('-')[0].slice(-2);
+  return`${code}-${fy}-${String(nextId('receipt')).padStart(6,'0')}`;
+}
+function genBillNo(){
+  const s=CTX.society;
+  const code=s?s.name.substring(0,3).toUpperCase():'GEN';
+  const fy=getCurrentFY().split('-')[0].slice(-2);
+  return`${code}-${fy}-${String(nextId('bill')).padStart(6,'0')}`;
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+const ICONS={success:'fas fa-check-circle',error:'fas fa-times-circle',info:'fas fa-info-circle',warning:'fas fa-exclamation-circle'};
+function toast(msg,type='success'){
+  const el=document.createElement('div');
+  el.className=`toast-erp ${type}`;
+  el.innerHTML=`<i class="${ICONS[type]}"></i><span>${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity 0.3s';setTimeout(()=>el.remove(),300);},3000);
+}
+
+// =====================================================
+// MODAL UTILS
+// =====================================================
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+function confirmDelete(msg,cb){
+  document.getElementById('confirmMsg').textContent=msg;
+  document.getElementById('confirmOkBtn').onclick=()=>{cb();closeModal('confirmModal');};
+  openModal('confirmModal');
+}
+
+// =====================================================
+// AUTH & SOCIETY SELECTION FLOW
+// =====================================================
+let currentUser = null;
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value.trim();
+  const users=DB.get('users');
+  let found=null;
+  if(u==='admin'&&p==='admin123') found={name:'Admin User',role:'Admin',userId:'admin'};
+  else found=users.find(x=>x.userId===u&&x.password===p&&x.status==='Active');
+  if(found){
+    currentUser=found;
+    document.getElementById('loginError').style.display='none';
+    document.getElementById('loginScreen').style.display='none';
+    showSocietySelectScreen();
+  } else {
+    document.getElementById('loginError').style.display='block';
+    document.getElementById('loginErrMsg').textContent='Invalid User ID or Password.';
+  }
+}
+document.getElementById('loginPass').addEventListener('keypress',e=>{if(e.key==='Enter')doLogin();});
+
+function showSocietySelectScreen(){
+  const screen=document.getElementById('societySelectScreen');
+  screen.style.display='flex';
+  renderSocSelectList('');
+}
+
+let _selectedSocIdForLogin=null;
+function renderSocSelectList(q=''){
+  const socs=DB.get('societies').filter(s=>s.status==='Active'&&(!q||s.name.toLowerCase().includes(q.toLowerCase())));
+  const div=document.getElementById('socSelectList');
+  if(!socs.length){div.innerHTML=`<div class="soc-select-empty"><i class="fas fa-city"></i><p>${q?'No matching societies':'No active societies found.<br>Please add a society first.'}</p></div>`;return;}
+  div.innerHTML=socs.map(s=>`
+    <div class="soc-item" id="socitem_${s.societyId}" onclick="selectSocItem('${s.societyId}')">
+      <div class="soc-item-icon"><i class="fas fa-building"></i></div>
+      <div>
+        <div class="soc-item-name">${s.name}</div>
+        <div class="soc-item-meta">${s.societyId} &nbsp;|&nbsp; ${s.billingFreq} Billing &nbsp;|&nbsp; ${s.address?s.address.substring(0,40)+'...':''}</div>
+      </div>
+      <div class="soc-item-badge"><span class="badge-erp success">${s.status}</span></div>
+    </div>`).join('');
+  // Restore last used society selection
+  const last=DB.getObj('lastSociety');
+  if(last.societyId&&socs.find(s=>s.societyId===last.societyId)){
+    selectSocItem(last.societyId);
+  }
+}
+function filterSocSelectList(){renderSocSelectList(document.getElementById('socSelectSearch').value);}
+function selectSocItem(id){
+  _selectedSocIdForLogin=id;
+  document.querySelectorAll('.soc-item').forEach(el=>el.classList.remove('selected'));
+  const el=document.getElementById('socitem_'+id);
+  if(el){el.classList.add('selected');el.scrollIntoView({block:'nearest'});}
+  document.getElementById('socSelectBtn').disabled=false;
+}
+function confirmSocietySelection(){
+  if(!_selectedSocIdForLogin){toast('Please select a society','error');return;}
+  const soc=DB.get('societies').find(s=>s.societyId===_selectedSocIdForLogin);
+  if(!soc){toast('Society not found','error');return;}
+  CTX.set(soc);
+  document.getElementById('societySelectScreen').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+  // Set user info in sidebar & header
+  const av=initials(currentUser.name);
+  document.getElementById('sidebarAvatar').textContent=av;
+  document.getElementById('headerAvatar').textContent=av;
+  document.getElementById('sidebarUserName').textContent=currentUser.name;
+  document.getElementById('sidebarUserRole').textContent=currentUser.role;
+  document.getElementById('headerUserName').textContent=currentUser.name;
+  initApp();
+  toast(`Welcome to ${soc.name}`,'success');
+}
+
+function doLogout(){
+  currentUser=null;
+  CTX.societyId=null; CTX.societyName=null; CTX.society=null;
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('societySelectScreen').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('loginPass').value='';
+}
+function doExit(){if(confirm('Exit application?'))window.close();}
+
+// =====================================================
+// SOCIETY SWITCH (F8)
+// =====================================================
+let _switchSelectedId=null;
+function openSocietySwitch(){
+  _switchSelectedId=null;
+  document.getElementById('switchSocConfirmBtn').disabled=true;
+  document.getElementById('switchSocSearch').value='';
+  renderSwitchSocList('');
+  openModal('societySwitchModal');
+  setTimeout(()=>document.getElementById('switchSocSearch').focus(),200);
+}
+function renderSwitchSocList(q=''){
+  const socs=DB.get('societies').filter(s=>s.status==='Active'&&(!q||s.name.toLowerCase().includes(q.toLowerCase())));
+  const div=document.getElementById('switchSocList');
+  if(!socs.length){div.innerHTML='<div style="text-align:center;padding:30px;color:var(--text-muted)"><i class="fas fa-city" style="font-size:28px;margin-bottom:10px;display:block"></i>No societies found</div>';return;}
+  div.innerHTML=socs.map(s=>`
+    <div class="soc-item${s.societyId===CTX.societyId?' selected':''}" id="switem_${s.societyId}" onclick="selectSwitchSoc('${s.societyId}')">
+      <div class="soc-item-icon" style="width:36px;height:36px;font-size:14px"><i class="fas fa-building"></i></div>
+      <div>
+        <div class="soc-item-name">${s.name}</div>
+        <div class="soc-item-meta">${s.societyId}${s.societyId===CTX.societyId?' &nbsp;✓ Current':''}</div>
+      </div>
+    </div>`).join('');
+}
+function filterSwitchSocList(){renderSwitchSocList(document.getElementById('switchSocSearch').value);}
+function selectSwitchSoc(id){
+  _switchSelectedId=id;
+  document.querySelectorAll('#switchSocList .soc-item').forEach(el=>el.classList.remove('selected'));
+  const el=document.getElementById('switem_'+id);
+  if(el) el.classList.add('selected');
+  document.getElementById('switchSocConfirmBtn').disabled=false;
+}
+function confirmSwitchSociety(){
+  if(!_switchSelectedId) return;
+  const soc=DB.get('societies').find(s=>s.societyId===_switchSelectedId);
+  if(!soc) return;
+  CTX.set(soc);
+  closeModal('societySwitchModal');
+  toast(`Switched to ${soc.name}`,'info');
+  refreshCurrentModule();
+}
+
+// F8 KEY
+document.addEventListener('keydown',e=>{
+  if(e.key==='F8'){
+    e.preventDefault();
+    if(document.getElementById('mainApp').style.display!=='none') openSocietySwitch();
+  }
+});
+
+// =====================================================
+// MODULE NAVIGATION
+// =====================================================
+const MODULE_META={
+  dashboard:{title:'Dashboard',subtitle:'Executive overview'},
+  societyMaster:{title:'Society Master',subtitle:'Manage cooperative housing societies'},
+  componentMaster:{title:'Component Master',subtitle:'Billing components'},
+  memberMaster:{title:'Member Master',subtitle:'Flat owners'},
+  rateMaster:{title:'Rate Master',subtitle:'Component rates per flat'},
+  billGenerator:{title:'Bill Generator',subtitle:'Generate maintenance bills'},
+  receiptEntry:{title:'Receipt Entry',subtitle:'Record payments'},
+  memberLedger:{title:'Member Ledger',subtitle:'Account statement'},
+  outstandingReport:{title:'Outstanding Report',subtitle:'Pending dues'},
+  defaulterReport:{title:'Defaulter Report',subtitle:'Overdue members'},
+  collectionReport:{title:'Collection Report',subtitle:'Receipt summary'},
+  backup:{title:'Backup & Restore',subtitle:'Data protection'},
+  settings:{title:'Settings',subtitle:'Application preferences'}
+};
+let _currentModule='dashboard';
+function showModule(name){
+  document.querySelectorAll('.module-screen').forEach(el=>el.classList.remove('active'));
+  document.getElementById(`mod-${name}`).classList.add('active');
+  document.querySelectorAll('.nav-link-erp').forEach(el=>el.classList.remove('active'));
+  const navEl=document.getElementById(`nav-${name}`);
+  if(navEl) navEl.classList.add('active');
+  const meta=MODULE_META[name]||{title:name,subtitle:''};
+  document.getElementById('headerPageTitle').textContent=meta.title;
+  document.getElementById('headerPageSubtitle').textContent=meta.subtitle;
+  _currentModule=name;
+  onModuleLoad(name);
+}
+function refreshCurrentModule(){onModuleLoad(_currentModule);}
+function onModuleLoad(name){
+  if(!CTX.societyId&&name!=='societyMaster'){/* allow dashboard load */}
+  if(name==='dashboard') refreshDashboard();
+  if(name==='componentMaster') renderCompTable();
+  if(name==='memberMaster') renderMemberTable();
+  if(name==='rateMaster') loadRateMaster();
+  if(name==='billGenerator'){renderBillHistory('');}
+  if(name==='receiptEntry'){initReceiptForm();renderReceiptTable('');}
+  if(name==='memberLedger'){loadLedgerFlats();}
+  if(name==='outstandingReport') loadOutstandingReport();
+  if(name==='defaulterReport') loadDefaulters(3,document.querySelector('.defaulter-tab'));
+  if(name==='collectionReport') loadCollectionReport();
+  if(name==='backup') renderBackupSummary();
+}
+
+// =====================================================
+// APP INIT
+// =====================================================
+function initApp(){
+  document.getElementById('bgBillDate').value=todayISO();
+  document.getElementById('rcptDate').value=todayISO();
+  showModule('dashboard');
+}
+
+// =====================================================
+// DASHBOARD
+// =====================================================
+let _charts={};
+function refreshDashboard(){
+  if(!CTX.societyId) return;
+  const members=CTX.members();
+  const bills=CTX.bills();
+  const receipts=CTX.receipts();
+  const comps=CTX.components();
+  const totalBilling=bills.reduce((s,b)=>s+Number(b.amount||0),0);
+  const totalCollection=receipts.reduce((s,r)=>s+Number(r.amount||0),0);
+  const outstanding=Math.max(0,totalBilling-totalCollection);
+  let defCount=0;
+  members.forEach(m=>{
+    const b=bills.filter(x=>x.flatNo===m.flatNo).reduce((s,x)=>s+Number(x.amount||0),0)+Number(m.openingBalance||0);
+    const p=receipts.filter(x=>x.flatNo===m.flatNo).reduce((s,x)=>s+Number(x.amount||0),0);
+    if((b-p)>0) defCount++;
+  });
+  document.getElementById('dash-flats').textContent=members.length;
+  document.getElementById('dash-comps').textContent=comps.length;
+  document.getElementById('dash-billing').textContent=fmtMoney(totalBilling);
+  document.getElementById('dash-collection').textContent=fmtMoney(totalCollection);
+  document.getElementById('dash-outstanding').textContent=fmtMoney(outstanding);
+  document.getElementById('dash-defaulters').textContent=defCount;
+  buildCharts(receipts,totalCollection,outstanding);
+  buildRecentTable(receipts);
+  buildDefaulterWidget(members,bills,receipts);
+}
+function buildCharts(receipts,coll,os){
+  const lbls=[],data=[];
+  for(let i=5;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);lbls.push(`${MONTHS[d.getMonth()]} ${d.getFullYear()}`);const y=d.getFullYear(),m=d.getMonth();data.push(receipts.filter(r=>{const rd=new Date(r.date);return rd.getFullYear()===y&&rd.getMonth()===m;}).reduce((s,r)=>s+Number(r.amount||0),0));}
+  if(_charts.trend) _charts.trend.destroy();
+  const c1=document.getElementById('chartCollectionTrend').getContext('2d');
+  _charts.trend=new Chart(c1,{type:'line',data:{labels:lbls,datasets:[{label:'Collection (₹)',data,borderColor:'#2563a8',backgroundColor:'rgba(37,99,168,0.07)',tension:0.4,fill:true,pointBackgroundColor:'#2563a8',pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'₹'+v.toLocaleString('en-IN')}}}}});
+  if(_charts.pie) _charts.pie.destroy();
+  const c2=document.getElementById('chartPie').getContext('2d');
+  _charts.pie=new Chart(c2,{type:'doughnut',data:{labels:['Collected','Outstanding'],datasets:[{data:[Math.max(0,coll),os],backgroundColor:['#1a7a4a','#c0392b'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+}
+function buildRecentTable(receipts){
+  const tbody=document.getElementById('dashRecentBody');
+  const recent=[...receipts].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,7);
+  if(!recent.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty-state" style="padding:30px"><i class="fas fa-receipt"></i><h4>No Receipts</h4></div></td></tr>';return;}
+  tbody.innerHTML=recent.map(r=>`<tr><td><span class="bill-no">${r.receiptNo}</span></td><td>${fmtDate(r.date)}</td><td>${r.flatNo}</td><td>${r.ownerName||'-'}</td><td style="font-weight:700;color:var(--success)">${fmtMoney(r.amount)}</td><td><span class="badge-erp info">${r.mode}</span></td></tr>`).join('');
+}
+function buildDefaulterWidget(members,bills,receipts){
+  const div=document.getElementById('dashDefaulterList');
+  const rows=members.map(m=>{
+    const b=bills.filter(x=>x.flatNo===m.flatNo).reduce((s,x)=>s+Number(x.amount||0),0)+Number(m.openingBalance||0);
+    const p=receipts.filter(x=>x.flatNo===m.flatNo).reduce((s,x)=>s+Number(x.amount||0),0);
+    return{...m,os:b-p};
+  }).filter(m=>m.os>0).sort((a,b)=>b.os-a.os).slice(0,6);
+  if(!rows.length){div.innerHTML='<div class="empty-state" style="padding:30px"><i class="fas fa-check-circle" style="color:var(--success)"></i><h4>No Defaulters</h4></div>';return;}
+  div.innerHTML=`<div class="table-wrap"><table class="table-erp"><thead><tr><th>Flat</th><th>Owner</th><th>Outstanding</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="font-weight:700">${r.flatNo}</td><td>${r.ownerName}</td><td style="font-weight:700;color:var(--danger)">${fmtMoney(r.os)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+// =====================================================
+// SOCIETY MASTER
+// =====================================================
+function openSocietyModal(id){
+  document.getElementById('societyModalTitle').textContent=id?'Edit Society':'New Society';
+  document.getElementById('sm_id').value=id||'';
+  if(id){
+    const s=DB.get('societies').find(x=>x.id==id);
+    if(s){document.getElementById('sm_societyId').value=s.societyId;document.getElementById('sm_name').value=s.name;document.getElementById('sm_regNo').value=s.regNo||'';document.getElementById('sm_regDate').value=s.regDate||'';document.getElementById('sm_address').value=s.address||'';document.getElementById('sm_contactPerson').value=s.contactPerson||'';document.getElementById('sm_mobile').value=s.mobile||'';document.getElementById('sm_email').value=s.email||'';document.getElementById('sm_billingFreq').value=s.billingFreq||'Monthly';document.getElementById('sm_dueDays').value=s.dueDays||15;document.getElementById('sm_interestApplicable').value=s.interestApplicable||'No';document.getElementById('sm_interestRate').value=s.interestRate||0;document.getElementById('sm_interestRate').disabled=s.interestApplicable!=='Yes';document.getElementById('sm_whatsapp').value=s.whatsapp||'No';document.getElementById('sm_status').value=s.status||'Active';}
+  } else {
+    document.getElementById('sm_societyId').value='(Auto)';
+    ['sm_name','sm_regNo','sm_address','sm_contactPerson','sm_mobile','sm_email'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('sm_regDate').value='';document.getElementById('sm_billingFreq').value='Monthly';document.getElementById('sm_dueDays').value=15;document.getElementById('sm_interestApplicable').value='No';document.getElementById('sm_interestRate').value=0;document.getElementById('sm_interestRate').disabled=true;document.getElementById('sm_whatsapp').value='No';document.getElementById('sm_status').value='Active';
+  }
+  openModal('societyModal');
+}
+function saveSociety(){
+  const name=document.getElementById('sm_name').value.trim();
+  if(!name){toast('Society name is required','error');return;}
+  const socs=DB.get('societies');
+  const editId=document.getElementById('sm_id').value;
+  const obj={id:editId||Date.now(),societyId:editId?socs.find(s=>s.id==editId)?.societyId:genSocietyId(),name,regNo:document.getElementById('sm_regNo').value,regDate:document.getElementById('sm_regDate').value,address:document.getElementById('sm_address').value,contactPerson:document.getElementById('sm_contactPerson').value,mobile:document.getElementById('sm_mobile').value,email:document.getElementById('sm_email').value,billingFreq:document.getElementById('sm_billingFreq').value,dueDays:document.getElementById('sm_dueDays').value,interestApplicable:document.getElementById('sm_interestApplicable').value,interestRate:document.getElementById('sm_interestRate').value,whatsapp:document.getElementById('sm_whatsapp').value,status:document.getElementById('sm_status').value};
+  if(editId){const i=socs.findIndex(s=>s.id==editId);if(i>-1)socs[i]=obj;}else socs.push(obj);
+  DB.set('societies',socs);
+  closeModal('societyModal');renderSocietyTable();toast('Society saved');
+}
+function renderSocietyTable(){
+  const q=(document.getElementById('societySearch')?.value||'').toLowerCase();
+  const data=DB.get('societies').filter(s=>!q||s.name.toLowerCase().includes(q)||s.societyId.toLowerCase().includes(q));
+  const tbody=document.getElementById('societyTableBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="9"><div class="empty-state"><i class="fas fa-city"></i><h4>No Societies</h4><p>Click New Society to add one</p></div></td></tr>';return;}
+  tbody.innerHTML=data.map(s=>`<tr${s.societyId===CTX.societyId?' class="highlight-row"':''}>
+    <td><span class="badge-erp primary">${s.societyId}${s.societyId===CTX.societyId?' ★':''}</span></td>
+    <td style="font-weight:700">${s.name}</td><td>${s.regNo||'-'}</td><td>${s.contactPerson||'-'}</td><td>${s.mobile||'-'}</td>
+    <td><span class="badge-erp info">${s.billingFreq}</span></td>
+    <td>${s.interestApplicable==='Yes'?`<span class="badge-erp warning">${s.interestRate}%</span>`:'<span class="badge-erp">No</span>'}</td>
+    <td><span class="badge-erp ${s.status==='Active'?'success':'danger'}">${s.status}</span></td>
+    <td>
+      <button class="btn-erp btn-outline-erp btn-sm-erp" onclick="openSocietyModal('${s.id}')"><i class="fas fa-edit"></i></button>
+      <button class="btn-erp btn-danger-erp btn-sm-erp" style="margin-left:4px" onclick="deleteSociety('${s.id}')"><i class="fas fa-trash"></i></button>
+    </td>
+  </tr>`).join('');
+}
+function deleteSociety(id){confirmDelete('Delete this society? All data will be affected.',()=>{DB.set('societies',DB.get('societies').filter(s=>s.id!=id));renderSocietyTable();toast('Deleted','info');});}
+
+// =====================================================
+// COMPONENT MASTER (Context-aware)
+// =====================================================
+function openCompModal(id){
+  document.getElementById('compModalTitle').textContent=id?'Edit Component':'New Component';
+  document.getElementById('comp_id').value=id||'';
+  if(id){const c=DB.get('components').find(x=>x.id==id);if(c){document.getElementById('comp_code').value=c.code;document.getElementById('comp_name').value=c.name;document.getElementById('comp_type').value=c.type;document.getElementById('comp_status').value=c.status;}}
+  else{['comp_code','comp_name'].forEach(f=>document.getElementById(f).value='');document.getElementById('comp_type').value='Fixed';document.getElementById('comp_status').value='Active';}
+  openModal('compModal');
+}
+function saveComponent(){
+  const code=document.getElementById('comp_code').value.trim();
+  const name=document.getElementById('comp_name').value.trim();
+  if(!code||!name){toast('Code and Name are required','error');return;}
+  if(!CTX.societyId){toast('No society selected','error');return;}
+  const comps=DB.get('components');
+  const editId=document.getElementById('comp_id').value;
+  const obj={id:editId||Date.now(),societyId:CTX.societyId,code,name,type:document.getElementById('comp_type').value,status:document.getElementById('comp_status').value};
+  if(editId){const i=comps.findIndex(c=>c.id==editId);if(i>-1)comps[i]=obj;}else comps.push(obj);
+  DB.set('components',comps);closeModal('compModal');renderCompTable();toast('Component saved');
+}
+function renderCompTable(){
+  if(!CTX.societyId){document.getElementById('compTableBody').innerHTML='<tr><td colspan="5"><div class="empty-state"><i class="fas fa-city"></i><h4>No Society Selected</h4></div></td></tr>';return;}
+  const q=(document.getElementById('compSearch')?.value||'').toLowerCase();
+  const data=DB.get('components').filter(c=>c.societyId===CTX.societyId&&(!q||c.name.toLowerCase().includes(q)||c.code.toLowerCase().includes(q)));
+  const tbody=document.getElementById('compTableBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="5"><div class="empty-state"><i class="fas fa-puzzle-piece"></i><h4>No Components</h4><p>Add billing components for this society</p></div></td></tr>';return;}
+  tbody.innerHTML=data.map(c=>`<tr>
+    <td><span class="badge-erp primary">${c.code}</span></td>
+    <td style="font-weight:600">${c.name}</td>
+    <td><span class="badge-erp info">${c.type}</span></td>
+    <td><span class="badge-erp ${c.status==='Active'?'success':'danger'}">${c.status}</span></td>
+    <td>
+      <button class="btn-erp btn-outline-erp btn-sm-erp" onclick="openCompModal('${c.id}')"><i class="fas fa-edit"></i></button>
+      <button class="btn-erp btn-danger-erp btn-sm-erp" style="margin-left:4px" onclick="deleteComp('${c.id}')"><i class="fas fa-trash"></i></button>
+    </td>
+  </tr>`).join('');
+}
+function deleteComp(id){confirmDelete('Delete this component?',()=>{DB.set('components',DB.get('components').filter(c=>c.id!=id));renderCompTable();toast('Deleted','info');});}
+
+// =====================================================
+// MEMBER MASTER (Context-aware)
+// =====================================================
+function openMemberModal(id){
+  document.getElementById('memberModalTitle').textContent=id?'Edit Member':'New Member';
+  document.getElementById('mem_id').value=id||'';
+  if(id){
+    const m=DB.get('members').find(x=>x.id==id);
+    if(m){document.getElementById('mem_memberId').value=m.memberId;document.getElementById('mem_flatNo').value=m.flatNo;document.getElementById('mem_ownerName').value=m.ownerName;document.getElementById('mem_propType').value=m.propType||'Residential';document.getElementById('mem_mobile').value=m.mobile||'';document.getElementById('mem_whatsapp').value=m.whatsapp||'';document.getElementById('mem_email').value=m.email||'';document.getElementById('mem_area').value=m.area||'';document.getElementById('mem_openingBal').value=m.openingBalance||0;document.getElementById('mem_openingDate').value=m.openingDate||'';document.getElementById('mem_status').value=m.status||'Active';}
+  } else {
+    document.getElementById('mem_memberId').value='(Auto)';
+    ['mem_flatNo','mem_ownerName','mem_mobile','mem_whatsapp','mem_email','mem_area'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('mem_openingBal').value=0;document.getElementById('mem_openingDate').value=todayISO();document.getElementById('mem_propType').value='Residential';document.getElementById('mem_status').value='Active';
+  }
+  openModal('memberModal');
+}
+function saveMember(){
+  const flat=document.getElementById('mem_flatNo').value.trim();
+  const owner=document.getElementById('mem_ownerName').value.trim();
+  if(!flat||!owner){toast('Flat Number and Owner Name are required','error');return;}
+  if(!CTX.societyId){toast('No society selected','error');return;}
+  const members=DB.get('members');
+  const editId=document.getElementById('mem_id').value;
+  const obj={id:editId||Date.now(),memberId:editId?members.find(m=>m.id==editId)?.memberId:genMemberId(),societyId:CTX.societyId,flatNo:flat,ownerName:owner,propType:document.getElementById('mem_propType').value,mobile:document.getElementById('mem_mobile').value,whatsapp:document.getElementById('mem_whatsapp').value,email:document.getElementById('mem_email').value,area:document.getElementById('mem_area').value,openingBalance:Number(document.getElementById('mem_openingBal').value)||0,openingDate:document.getElementById('mem_openingDate').value,status:document.getElementById('mem_status').value};
+  if(editId){const i=members.findIndex(m=>m.id==editId);if(i>-1)members[i]=obj;}else members.push(obj);
+  DB.set('members',members);closeModal('memberModal');renderMemberTable();toast('Member saved');
+}
+function renderMemberTable(){
+  if(!CTX.societyId){document.getElementById('memberTableBody').innerHTML='<tr><td colspan="8"><div class="empty-state"><i class="fas fa-city"></i><h4>No Society Selected</h4></div></td></tr>';return;}
+  const q=(document.getElementById('memberSearch')?.value||'').toLowerCase();
+  const data=CTX.members().filter(m=>!q||m.ownerName.toLowerCase().includes(q)||m.flatNo.toLowerCase().includes(q));
+  const tbody=document.getElementById('memberTableBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="8"><div class="empty-state"><i class="fas fa-users"></i><h4>No Members</h4><p>Add flat owners to get started</p></div></td></tr>';return;}
+  tbody.innerHTML=data.map(m=>`<tr>
+    <td><span class="badge-erp primary">${m.memberId}</span></td>
+    <td style="font-weight:700">${m.flatNo}</td>
+    <td>${m.ownerName}</td><td>${m.mobile||'-'}</td>
+    <td>${m.area?m.area+' sq.ft':'-'}</td>
+    <td style="font-weight:600">${fmtMoney(m.openingBalance||0)}</td>
+    <td><span class="badge-erp ${m.status==='Active'?'success':'danger'}">${m.status}</span></td>
+    <td>
+      <button class="btn-erp btn-outline-erp btn-sm-erp" onclick="openMemberModal('${m.id}')"><i class="fas fa-edit"></i></button>
+      <button class="btn-erp btn-danger-erp btn-sm-erp" style="margin-left:4px" onclick="deleteMember('${m.id}')"><i class="fas fa-trash"></i></button>
+    </td>
+  </tr>`).join('');
+}
+function deleteMember(id){confirmDelete('Delete this member?',()=>{DB.set('members',DB.get('members').filter(m=>m.id!=id));renderMemberTable();toast('Deleted','info');});}
+
+// =====================================================
+// RATE MASTER — NEW DESIGN (Component checklist per flat)
+// =====================================================
+let _rateSelectedFlat=null;
+
+function loadRateMaster(){
+  if(!CTX.societyId){document.getElementById('rateMemberListWrap').innerHTML='<div class="empty-state" style="padding:40px"><i class="fas fa-city"></i><h4>No Society Selected</h4></div>';return;}
+  renderRateMemberList('');
+}
+
+function filterRateMemberList(){renderRateMemberList(document.getElementById('rateSearch').value);}
+
+function renderRateMemberList(q=''){
+  const members=CTX.members().filter(m=>m.status==='Active'&&(!q||m.flatNo.toLowerCase().includes(q.toLowerCase())||m.ownerName.toLowerCase().includes(q.toLowerCase())));
+  const wrap=document.getElementById('rateMemberListWrap');
+  if(!members.length){wrap.innerHTML='<div class="empty-state" style="padding:40px"><i class="fas fa-users"></i><h4>No Active Members</h4></div>';return;}
+  const rates=CTX.rates();
+  wrap.innerHTML=members.map(m=>{
+    const mRates=rates.filter(r=>r.flatNo===m.flatNo);
+    const total=mRates.reduce((s,r)=>s+Number(r.amount||0),0);
+    const av=initials(m.ownerName);
+    const isActive=_rateSelectedFlat===m.flatNo;
+    return`<div class="rate-member-item${isActive?' active':''}" id="rmitem_${m.flatNo.replace(/[^a-z0-9]/gi,'_')}" onclick="selectRateFlat('${m.flatNo}','${m.ownerName}')">
+      <div class="rmi-avatar">${av}</div>
+      <div><div class="rmi-name">${m.ownerName}</div><div class="rmi-flat">Flat: ${m.flatNo}</div></div>
+      <div class="rmi-amt">${total>0?fmtMoney(total):''}</div>
+    </div>`;
+  }).join('');
+  if(_rateSelectedFlat&&members.find(m=>m.flatNo===_rateSelectedFlat)) renderRateCompGrid(_rateSelectedFlat);
+}
+
+function selectRateFlat(flatNo,ownerName){
+  _rateSelectedFlat=flatNo;
+  document.querySelectorAll('.rate-member-item').forEach(el=>el.classList.remove('active'));
+  const key=flatNo.replace(/[^a-z0-9]/gi,'_');
+  const el=document.getElementById('rmitem_'+key);
+  if(el) el.classList.add('active');
+  document.getElementById('rateCompHeader').textContent=`Components for Flat ${flatNo} — ${ownerName}`;
+  document.getElementById('ratePeriod').style.display='flex';
+  document.getElementById('ratesSaveBtn').style.display='inline-flex';
+  // Set default from date if empty
+  if(!document.getElementById('rateFromDate').value) document.getElementById('rateFromDate').value=todayISO();
+  renderRateCompGrid(flatNo);
+}
+
+function renderRateCompGrid(flatNo){
+  const comps=CTX.components();
+  const rates=CTX.rates().filter(r=>r.flatNo===flatNo);
+  const div=document.getElementById('rateCompGrid');
+  if(!comps.length){div.innerHTML='<div class="empty-state"><i class="fas fa-puzzle-piece"></i><h4>No Active Components</h4><p>Add components in Component Master first</p></div>';return;}
+  div.innerHTML=`<div class="comp-rate-grid">${comps.map(c=>{
+    const existing=rates.find(r=>r.compCode===c.code);
+    const checked=!!existing;
+    const amt=existing?existing.amount:'';
+    return`<div class="comp-rate-row${checked?' enabled':''}" id="crow_${c.code}">
+      <div class="comp-rate-check${checked?' checked':''}" id="chk_${c.code}" onclick="toggleCompRate('${c.code}','${flatNo}')">
+        ${checked?'<i class="fas fa-check"></i>':''}
+      </div>
+      <div>
+        <div class="comp-rate-name">${c.name}</div>
+        <div class="comp-rate-type">${c.type}</div>
+      </div>
+      <div class="comp-rate-input-wrap">
+        <span>₹</span>
+        <input type="number" class="comp-rate-input" id="amt_${c.code}" value="${amt}" min="0" placeholder="0"
+          ${checked?'':'disabled'}
+          oninput="onRateAmtChange('${c.code}','${flatNo}')">
+      </div>
+    </div>`;
+  }).join('')}</div>
+  <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between">
+    <div style="font-size:13px;color:var(--text-muted)">
+      Components Enabled: <strong id="rateEnabledCount">${rates.length}</strong> of ${comps.length}
+    </div>
+    <div style="font-size:15px;font-weight:800;color:var(--primary)">
+      Monthly Total: <span id="rateMonthlyTotal">${fmtMoney(rates.reduce((s,r)=>s+Number(r.amount||0),0))}</span>
+    </div>
+  </div>`;
+}
+
+function toggleCompRate(code,flatNo){
+  const chk=document.getElementById('chk_'+code);
+  const amtInput=document.getElementById('amt_'+code);
+  const row=document.getElementById('crow_'+code);
+  const isChecked=chk.classList.contains('checked');
+  if(isChecked){
+    chk.classList.remove('checked');chk.innerHTML='';
+    amtInput.disabled=true;amtInput.value='';
+    row.classList.remove('enabled');
+  } else {
+    chk.classList.add('checked');chk.innerHTML='<i class="fas fa-check"></i>';
+    amtInput.disabled=false;amtInput.focus();
+    row.classList.add('enabled');
+  }
+  updateRateSummary(flatNo);
+}
+function onRateAmtChange(code,flatNo){updateRateSummary(flatNo);}
+function updateRateSummary(flatNo){
+  const comps=CTX.components();
+  let total=0,count=0;
+  comps.forEach(c=>{
+    const chk=document.getElementById('chk_'+c.code);
+    const amt=document.getElementById('amt_'+c.code);
+    if(chk&&chk.classList.contains('checked')){count++;total+=Number(amt?.value||0);}
+  });
+  const ec=document.getElementById('rateEnabledCount');
+  const mt=document.getElementById('rateMonthlyTotal');
+  if(ec) ec.textContent=count;
+  if(mt) mt.textContent=fmtMoney(total);
+}
+
+function saveAllRates(){
+  if(!_rateSelectedFlat){toast('No flat selected','error');return;}
+  const fromDate=document.getElementById('rateFromDate').value;
+  if(!fromDate){toast('Please select Effective From date','error');return;}
+  const comps=CTX.components();
+  const allRates=DB.get('rates');
+  // Remove existing rates for this flat in current society
+  const filtered=allRates.filter(r=>!(r.societyId===CTX.societyId&&r.flatNo===_rateSelectedFlat));
+  // Add new rates for checked components
+  comps.forEach(c=>{
+    const chk=document.getElementById('chk_'+c.code);
+    const amt=document.getElementById('amt_'+c.code);
+    if(chk&&chk.classList.contains('checked')&&amt&&Number(amt.value)>=0){
+      filtered.push({id:Date.now()+Math.random(),rateId:genRateId(),societyId:CTX.societyId,flatNo:_rateSelectedFlat,compCode:c.code,compName:c.name,amount:Number(amt.value),fromDate,toDate:''});
+    }
+  });
+  DB.set('rates',filtered);
+  toast(`Rates saved for Flat ${_rateSelectedFlat}`,'success');
+  renderRateMemberList(document.getElementById('rateSearch')?.value||'');
+}
+
+// =====================================================
+// BILL GENERATOR (Context-aware)
+// =====================================================
+let _billPreview=[];
+function previewBills(){
+  if(!CTX.societyId){toast('No society selected','error');return;}
+  const billDate=document.getElementById('bgBillDate').value;
+  if(!billDate){toast('Select bill date','error');return;}
+  const billType=document.getElementById('bgType').value;
+  const members=CTX.members().filter(m=>m.status==='Active');
+  if(!members.length){toast('No active members found','error');return;}
+  const rates=CTX.rates();
+  const soc=CTX.society;
+  const dueDate=document.getElementById('bgDueDate').value||addDays(billDate,Number(soc?.dueDays||15));
+  document.getElementById('bgDueDate').value=dueDate;
+  _billPreview=[];
+  members.forEach(m=>{
+    const mRates=rates.filter(r=>r.flatNo===m.flatNo&&(!r.toDate||r.toDate>=billDate)&&r.fromDate<=billDate);
+    if(!mRates.length) return;
+    const totalAmt=mRates.reduce((s,r)=>s+Number(r.amount||0),0);
+    const lines=mRates.map(r=>`${r.compName||r.compCode}: ${fmtMoney(r.amount)}`);
+    _billPreview.push({flatNo:m.flatNo,ownerName:m.ownerName,memberId:m.memberId,totalAmt,lines,dueDate,billDate,billType});
+  });
+  const tbody=document.getElementById('bgPreviewBody');
+  if(!_billPreview.length){tbody.innerHTML='<tr><td colspan="5"><div class="empty-state"><i class="fas fa-info-circle"></i><h4>No Rates Found</h4><p>Configure rates in Rate Master first</p></div></td></tr>';document.getElementById('bgPreviewActions').style.display='none';return;}
+  document.getElementById('bgTotalFlats').textContent=_billPreview.length;
+  document.getElementById('bgTotalAmt').textContent=fmtMoney(_billPreview.reduce((s,b)=>s+b.totalAmt,0));
+  tbody.innerHTML=_billPreview.map(b=>`<tr><td style="font-weight:700">${b.flatNo}</td><td>${b.ownerName}</td><td style="font-size:12px;color:var(--text-muted)">${b.lines.join('<br>')}</td><td style="font-weight:800;color:var(--primary)">${fmtMoney(b.totalAmt)}</td><td>${fmtDate(b.dueDate)}</td></tr>`).join('');
+  document.getElementById('bgPreviewActions').style.display='block';
+  toast(`Preview ready — ${_billPreview.length} bills`,'info');
+}
+function generateBills(){
+  if(!_billPreview.length){toast('Nothing to generate','error');return;}
+  const bills=DB.get('bills');
+  const remarks=document.getElementById('bgRemarks').value;
+  const billType=document.getElementById('bgType').value;
+  _billPreview.forEach(b=>{bills.push({id:Date.now()+Math.random(),billNo:genBillNo(),date:b.billDate,dueDate:b.dueDate,societyId:CTX.societyId,flatNo:b.flatNo,ownerName:b.ownerName,memberId:b.memberId,amount:b.totalAmt,billType,remarks,components:b.lines,status:'Unpaid'});});
+  DB.set('bills',bills);
+  _billPreview=[];
+  document.getElementById('bgPreviewBody').innerHTML='<tr><td colspan="5"><div class="empty-state"><i class="fas fa-check-circle" style="color:var(--success)"></i><h4>Bills Generated!</h4></div></td></tr>';
+  document.getElementById('bgPreviewActions').style.display='none';
+  document.getElementById('bgTotalFlats').textContent='0';
+  document.getElementById('bgTotalAmt').textContent='₹0';
+  renderBillHistory('');
+  refreshDashboard();
+  toast('Bills generated successfully');
+}
+function renderBillHistory(q=''){
+  if(!CTX.societyId){document.getElementById('billHistoryBody').innerHTML='<tr><td colspan="6"><div class="empty-state"><i class="fas fa-city"></i><h4>No Society Selected</h4></div></td></tr>';return;}
+  const data=CTX.bills().filter(b=>!q||b.billNo.toLowerCase().includes(q)||b.flatNo.toLowerCase().includes(q)||(b.ownerName||'').toLowerCase().includes(q)).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,60);
+  const tbody=document.getElementById('billHistoryBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><i class="fas fa-file-invoice"></i><h4>No Bills Generated</h4></div></td></tr>';return;}
+  tbody.innerHTML=data.map(b=>`<tr><td><span class="bill-no">${b.billNo}</span></td><td>${fmtDate(b.date)}</td><td style="font-weight:700">${b.flatNo}</td><td>${b.ownerName}</td><td style="font-weight:700">${fmtMoney(b.amount)}</td><td><span class="badge-erp ${b.status==='Paid'?'success':b.status==='Partial'?'warning':'danger'}">${b.status}</span></td></tr>`).join('');
+}
+
+// =====================================================
+// RECEIPT ENTRY (Context-aware — no society dropdown)
+// =====================================================
+function initReceiptForm(){
+  if(!CTX.societyId) return;
+  document.getElementById('rcptDate').value=todayISO();
+  document.getElementById('rcptNo').value='(Auto-generated)';
+  // Load flats for current society only
+  const members=CTX.members().filter(m=>m.status==='Active');
+  document.getElementById('rcptFlat').innerHTML='<option value="">-- Select Flat --</option>'+members.map(m=>`<option value="${m.flatNo}">${m.flatNo} — ${m.ownerName}</option>`).join('');
+  document.getElementById('rcptOwnerInfo').style.display='none';
+}
+function loadFlatOutstanding(){
+  const flat=document.getElementById('rcptFlat').value;
+  if(!flat){document.getElementById('rcptOwnerInfo').style.display='none';return;}
+  const member=CTX.members().find(m=>m.flatNo===flat);
+  if(!member) return;
+  const billed=CTX.bills().filter(b=>b.flatNo===flat).reduce((s,b)=>s+Number(b.amount||0),0)+Number(member.openingBalance||0);
+  const paid=CTX.receipts().filter(r=>r.flatNo===flat).reduce((s,r)=>s+Number(r.amount||0),0);
+  const os=billed-paid;
+  document.getElementById('rcptOwnerName').textContent=member.ownerName;
+  document.getElementById('rcptOutstanding').textContent=fmtMoney(os);
+  document.getElementById('rcptOwnerInfo').style.display='block';
+  if(os>0) document.getElementById('rcptAmount').value=os;
+}
+function toggleChequeFields(){document.getElementById('chequeFields').style.display=document.getElementById('rcptMode').value==='Cheque'?'block':'none';}
+function saveReceipt(){
+  const flat=document.getElementById('rcptFlat').value;
+  const date=document.getElementById('rcptDate').value;
+  const amount=Number(document.getElementById('rcptAmount').value);
+  if(!flat||!date||!amount||amount<=0){toast('Fill all required fields','error');return;}
+  if(!CTX.societyId){toast('No society selected','error');return;}
+  const member=CTX.members().find(m=>m.flatNo===flat);
+  const rcptNo=genReceiptNo();
+  const receipts=DB.get('receipts');
+  receipts.push({id:Date.now(),receiptNo:rcptNo,date,societyId:CTX.societyId,flatNo:flat,ownerName:member?.ownerName||'',mode:document.getElementById('rcptMode').value,chequeNo:document.getElementById('rcptChequeNo').value,chequeDate:document.getElementById('rcptChequeDate').value,bankName:document.getElementById('rcptBankName').value,amount,narration:document.getElementById('rcptNarration').value});
+  DB.set('receipts',receipts);
+  updateBillStatus(flat);
+  clearReceiptForm();
+  renderReceiptTable('');
+  refreshDashboard();
+  toast(`Receipt ${rcptNo} saved — ${fmtMoney(amount)}`);
+}
+function updateBillStatus(flat){
+  const member=CTX.members().find(m=>m.flatNo===flat);
+  const bills=DB.get('bills').filter(b=>b.societyId===CTX.societyId&&b.flatNo===flat);
+  const totalBilled=bills.reduce((s,b)=>s+Number(b.amount||0),0)+Number(member?.openingBalance||0);
+  const totalPaid=DB.get('receipts').filter(r=>r.societyId===CTX.societyId&&r.flatNo===flat).reduce((s,r)=>s+Number(r.amount||0),0);
+  const allBills=DB.get('bills');
+  bills.forEach(b=>{const i=allBills.findIndex(x=>x.id===b.id);if(i>-1)allBills[i].status=totalPaid>=totalBilled?'Paid':totalPaid>0?'Partial':'Unpaid';});
+  DB.set('bills',allBills);
+}
+function clearReceiptForm(){
+  document.getElementById('rcptFlat').value='';document.getElementById('rcptDate').value=todayISO();
+  document.getElementById('rcptAmount').value='';document.getElementById('rcptNarration').value='';
+  document.getElementById('rcptChequeNo').value='';document.getElementById('rcptChequeDate').value='';
+  document.getElementById('rcptBankName').value='';document.getElementById('rcptMode').value='Cash';
+  document.getElementById('chequeFields').style.display='none';document.getElementById('rcptOwnerInfo').style.display='none';
+  document.getElementById('rcptNo').value='(Auto-generated)';
+}
+function renderReceiptTable(q=''){
+  if(!CTX.societyId){document.getElementById('receiptTableBody').innerHTML='<tr><td colspan="7"><div class="empty-state"><i class="fas fa-city"></i><h4>No Society</h4></div></td></tr>';return;}
+  const data=CTX.receipts().filter(r=>!q||r.receiptNo.toLowerCase().includes(q)||r.flatNo.toLowerCase().includes(q)||(r.ownerName||'').toLowerCase().includes(q)).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,60);
+  const tbody=document.getElementById('receiptTableBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="7"><div class="empty-state"><i class="fas fa-receipt"></i><h4>No Receipts</h4></div></td></tr>';return;}
+  tbody.innerHTML=data.map(r=>`<tr><td><span class="bill-no">${r.receiptNo}</span></td><td>${fmtDate(r.date)}</td><td style="font-weight:700">${r.flatNo}</td><td>${r.ownerName}</td><td><span class="badge-erp info">${r.mode}</span></td><td style="font-weight:800;color:var(--success)">${fmtMoney(r.amount)}</td><td><button class="btn-erp btn-danger-erp btn-sm-erp" onclick="deleteReceipt('${r.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+function deleteReceipt(id){
+  confirmDelete('Delete this receipt?',()=>{
+    const r=DB.get('receipts').find(x=>x.id==id);
+    DB.set('receipts',DB.get('receipts').filter(x=>x.id!=id));
+    if(r&&r.societyId===CTX.societyId) updateBillStatus(r.flatNo);
+    renderReceiptTable('');refreshDashboard();toast('Deleted','info');
+  });
+}
+
+// =====================================================
+// MEMBER LEDGER (Context-aware)
+// =====================================================
+function loadLedgerFlats(){
+  if(!CTX.societyId) return;
+  const members=CTX.members().filter(m=>m.status==='Active');
+  document.getElementById('ledgerFlat').innerHTML='<option value="">-- Select Flat --</option>'+members.map(m=>`<option value="${m.flatNo}">${m.flatNo} — ${m.ownerName}</option>`).join('');
+}
+function loadLedger(){
+  const flat=document.getElementById('ledgerFlat').value;
+  if(!flat){toast('Select a flat','error');return;}
+  const member=CTX.members().find(m=>m.flatNo===flat);
+  if(!member){toast('Member not found','error');return;}
+  const bills=CTX.bills().filter(b=>b.flatNo===flat).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const receipts=CTX.receipts().filter(r=>r.flatNo===flat).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const txns=[];
+  if(Number(member.openingBalance)>0) txns.push({date:member.openingDate||'2025-04-01',type:'Opening Balance',ref:'-',debit:Number(member.openingBalance),credit:0});
+  bills.forEach(b=>txns.push({date:b.date,type:'Bill — '+b.billType,ref:b.billNo,debit:Number(b.amount),credit:0}));
+  receipts.forEach(r=>txns.push({date:r.date,type:'Receipt — '+r.mode,ref:r.receiptNo,debit:0,credit:Number(r.amount)}));
+  txns.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let bal=0;
+  const rows=txns.map(t=>{bal+=t.debit-t.credit;return`<tr><td>${fmtDate(t.date)}</td><td>${t.type}</td><td><span class="bill-no">${t.ref}</span></td><td style="color:var(--danger);font-weight:600">${t.debit?fmtMoney(t.debit):'-'}</td><td style="color:var(--success);font-weight:600">${t.credit?fmtMoney(t.credit):'-'}</td><td style="font-weight:800;color:${bal>0?'var(--danger)':'var(--success)'}">${fmtMoney(Math.abs(bal))} ${bal>0?'Dr':'Cr'}</td></tr>`;});
+  const td=txns.reduce((s,t)=>s+t.debit,0),tc=txns.reduce((s,t)=>s+t.credit,0),cl=td-tc;
+  document.getElementById('ledgerContent').innerHTML=`
+    <div class="ledger-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div><h4>${member.ownerName} — Flat ${member.flatNo}</h4><p>${CTX.societyName} | Member: ${member.memberId}</p></div>
+        <div style="text-align:right"><div class="ledger-balance" style="color:${cl>0?'#ffaaaa':'#aaffcc'}">${fmtMoney(Math.abs(cl))}</div><div class="ledger-balance-label">${cl>0?'OUTSTANDING':'ADVANCE'}</div></div>
+      </div>
+    </div>
+    <div class="card-erp">
+      <div class="card-header-erp"><div class="card-title-erp"><i class="fas fa-book-open"></i> Account Statement</div><button class="btn-erp btn-outline-erp btn-sm-erp" onclick="window.print()"><i class="fas fa-print"></i> Print</button></div>
+      <div class="card-body-erp" style="padding:0"><div class="table-wrap">
+        <table class="table-erp"><thead><tr><th>Date</th><th>Particulars</th><th>Reference</th><th>Debit (₹)</th><th>Credit (₹)</th><th>Balance</th></tr></thead>
+        <tbody>${rows.join('')||'<tr><td colspan="6"><div class="empty-state"><i class="fas fa-book-open"></i><h4>No Transactions</h4></div></td></tr>'}</tbody>
+        <tfoot><tr style="background:var(--content-bg);font-weight:800"><td colspan="3" style="padding:11px 13px">TOTAL</td><td style="padding:11px 13px;color:var(--danger)">${fmtMoney(td)}</td><td style="padding:11px 13px;color:var(--success)">${fmtMoney(tc)}</td><td style="padding:11px 13px;color:${cl>0?'var(--danger)':'var(--success)'}">${fmtMoney(Math.abs(cl))} ${cl>0?'Dr':'Cr'}</td></tr></tfoot>
+        </table>
+      </div></div>
+    </div>`;
+}
+
+// =====================================================
+// OUTSTANDING REPORT (Context-aware)
+// =====================================================
+function loadOutstandingReport(){
+  if(!CTX.societyId) return;
+  const flatFilter=(document.getElementById('osrFlat')?.value||'').toLowerCase();
+  const members=CTX.members().filter(m=>m.status==='Active'&&(!flatFilter||m.flatNo.toLowerCase().includes(flatFilter)));
+  let total=0;
+  const rows=members.map(m=>{
+    const billed=CTX.bills().filter(b=>b.flatNo===m.flatNo).reduce((s,b)=>s+Number(b.amount||0),0)+Number(m.openingBalance||0);
+    const paid=CTX.receipts().filter(r=>r.flatNo===m.flatNo).reduce((s,r)=>s+Number(r.amount||0),0);
+    const os=billed-paid;
+    total+=Math.max(0,os);
+    return{m,billed,paid,os};
+  }).filter(x=>x.os>0).sort((a,b)=>b.os-a.os);
+  document.getElementById('osrTotal').textContent=fmtMoney(total);
+  const tbody=document.getElementById('osrBody');
+  if(!rows.length){tbody.innerHTML='<tr><td colspan="7"><div class="empty-state"><i class="fas fa-check-circle" style="color:var(--success)"></i><h4>No Outstanding</h4><p>All members are paid up</p></div></td></tr>';return;}
+  tbody.innerHTML=rows.map(({m,billed,paid,os})=>`<tr><td style="font-weight:700">${m.flatNo}</td><td>${m.ownerName}</td><td>${m.mobile||'-'}</td><td>${fmtMoney(billed)}</td><td style="color:var(--success)">${fmtMoney(paid)}</td><td style="font-weight:800;color:var(--danger)">${fmtMoney(os)}</td><td><span class="badge-erp danger">Pending</span></td></tr>`).join('');
+}
+
+// =====================================================
+// DEFAULTER REPORT (Context-aware)
+// =====================================================
+function loadDefaulters(months,el){
+  if(el){document.querySelectorAll('.defaulter-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+  if(!CTX.societyId) return;
+  const days=months*30;
+  const members=CTX.members().filter(m=>m.status==='Active');
+  const rows=[];
+  members.forEach(m=>{
+    const billed=CTX.bills().filter(b=>b.flatNo===m.flatNo).reduce((s,b)=>s+Number(b.amount||0),0)+Number(m.openingBalance||0);
+    const paid=CTX.receipts().filter(r=>r.flatNo===m.flatNo).reduce((s,r)=>s+Number(r.amount||0),0);
+    const os=billed-paid;
+    if(os<=0) return;
+    const unpaid=CTX.bills().filter(b=>b.flatNo===m.flatNo&&b.status!=='Paid');
+    const oldest=unpaid.sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
+    if(!oldest) return;
+    const d=daysDiff(oldest.date);
+    if(d>=days) rows.push({m,os,oldest,d});
+  });
+  rows.sort((a,b)=>b.os-a.os);
+  const tbody=document.getElementById('defaulterBody');
+  if(!rows.length){tbody.innerHTML='<tr><td colspan="7"><div class="empty-state"><i class="fas fa-check-circle" style="color:var(--success)"></i><h4>No Defaulters</h4></div></td></tr>';return;}
+  tbody.innerHTML=rows.map(({m,os,oldest,d},i)=>`<tr${i<3?' class="highlight-row"':''}><td>${i+1}</td><td style="font-weight:700">${m.flatNo}</td><td>${m.ownerName}</td><td>${m.mobile||'-'}</td><td style="font-weight:800;color:var(--danger)">${fmtMoney(os)}</td><td>${fmtDate(oldest.date)}</td><td><span class="badge-erp danger">${d} days</span></td></tr>`).join('');
+}
+
+// =====================================================
+// COLLECTION REPORT (Context-aware)
+// =====================================================
+function loadCollectionReport(){
+  if(!CTX.societyId) return;
+  const from=document.getElementById('crFromDate')?.value||'';
+  const to=document.getElementById('crToDate')?.value||'';
+  let data=CTX.receipts();
+  if(from) data=data.filter(r=>r.date>=from);
+  if(to) data=data.filter(r=>r.date<=to);
+  data.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const total=data.reduce((s,r)=>s+Number(r.amount||0),0);
+  document.getElementById('crCount').textContent=data.length;
+  document.getElementById('crTotal').textContent=fmtMoney(total);
+  const tbody=document.getElementById('crBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><i class="fas fa-chart-bar"></i><h4>No Records</h4></div></td></tr>';return;}
+  tbody.innerHTML=data.map(r=>`<tr><td><span class="bill-no">${r.receiptNo}</span></td><td>${fmtDate(r.date)}</td><td style="font-weight:700">${r.flatNo}</td><td>${r.ownerName}</td><td><span class="badge-erp info">${r.mode}</span></td><td style="font-weight:800;color:var(--success)">${fmtMoney(r.amount)}</td></tr>`).join('');
+}
+
+// =====================================================
+// BACKUP
+// =====================================================
+function downloadBackup(){
+  const data=DB.getAll();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`PrimeServe_ERP_Backup_${todayISO()}.json`;a.click();
+  toast('Backup downloaded');
+}
+function restoreBackup(e){
+  const file=e.target.files[0];if(!file) return;
+  if(!confirm('This will overwrite ALL current data. Continue?')) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{try{const data=JSON.parse(ev.target.result);DB.setAll(data);toast('Backup restored — reloading...','info');setTimeout(()=>location.reload(),1500);}catch{toast('Invalid backup file','error');}};
+  reader.readAsText(file);
+}
+function renderBackupSummary(){
+  const items=[['Societies',DB.get('societies').length,'fas fa-city','blue'],['Members',DB.get('members').length,'fas fa-users','green'],['Components',DB.get('components').length,'fas fa-puzzle-piece','info'],['Rates',DB.get('rates').length,'fas fa-tags','gold'],['Bills',DB.get('bills').length,'fas fa-file-invoice','purple'],['Receipts',DB.get('receipts').length,'fas fa-receipt','teal']];
+  document.getElementById('backupSummary').innerHTML=`<div class="form-row cols-3">${items.map(([l,v,i,c])=>`<div class="stat-card ${c}" style="margin:0"><div class="stat-icon ${c}"><i class="${i}"></i></div><div><div class="stat-value">${v}</div><div class="stat-label">${l}</div></div></div>`).join('')}</div>`;
+}
+
+// =====================================================
+// DEMO DATA
+// =====================================================
+function loadDemoData(){
+  if(DB.get('societies').length>0) return;
+  DB.set('societies',[
+    {id:1001,societyId:'SOC0001',name:'Sai Laxmi CHS',regNo:'MH/MUM/2018/001',regDate:'2018-04-01',address:'Plot 5, Sector 3, Kharghar, Navi Mumbai - 410210',contactPerson:'Shri Ramesh Patil',mobile:'9876543210',email:'sailaxmi@gmail.com',billingFreq:'Monthly',dueDays:15,interestApplicable:'Yes',interestRate:21,whatsapp:'Yes',status:'Active'},
+    {id:1002,societyId:'SOC0002',name:'Anandvan Residency CHS',regNo:'MH/MUM/2019/042',regDate:'2019-06-15',address:'Wing A, Anandvan Complex, Kalyan West - 421301',contactPerson:'Mrs. Sunita Sharma',mobile:'9765432109',email:'anandvan@gmail.com',billingFreq:'Monthly',dueDays:10,interestApplicable:'Yes',interestRate:18,whatsapp:'No',status:'Active'},
+    {id:1003,societyId:'SOC0003',name:'Om Sai Paradise CHS',regNo:'MH/MUM/2020/088',regDate:'2020-01-10',address:'Sector 12, Ulwe, Navi Mumbai - 410206',contactPerson:'Mr. Vijay Mehta',mobile:'9812341234',email:'omsaiparadise@gmail.com',billingFreq:'Monthly',dueDays:15,interestApplicable:'No',interestRate:0,whatsapp:'No',status:'Active'}
+  ]);
+  DB.setObj('counters',{society:3,member:8,receipt:5,bill:18,rate:14,component:10});
+  DB.set('components',[
+    {id:2001,societyId:'SOC0001',code:'MAINT',name:'Maintenance Charges',type:'Fixed',status:'Active'},
+    {id:2002,societyId:'SOC0001',code:'SINK',name:'Sinking Fund',type:'Fixed',status:'Active'},
+    {id:2003,societyId:'SOC0001',code:'PARK',name:'Parking Charges',type:'Fixed',status:'Active'},
+    {id:2004,societyId:'SOC0001',code:'WATER',name:'Water Charges',type:'Fixed',status:'Active'},
+    {id:2005,societyId:'SOC0001',code:'INS',name:'Insurance',type:'Fixed',status:'Active'},
+    {id:2006,societyId:'SOC0002',code:'MAINT',name:'Maintenance Charges',type:'Fixed',status:'Active'},
+    {id:2007,societyId:'SOC0002',code:'SINK',name:'Sinking Fund',type:'Fixed',status:'Active'},
+    {id:2008,societyId:'SOC0002',code:'WATER',name:'Water Charges',type:'Fixed',status:'Active'},
+    {id:2009,societyId:'SOC0003',code:'MAINT',name:'Maintenance Charges',type:'Fixed',status:'Active'},
+    {id:2010,societyId:'SOC0003',code:'SINK',name:'Sinking Fund',type:'Fixed',status:'Active'},
+    {id:2011,societyId:'SOC0003',code:'LIFT',name:'Lift Charges',type:'Fixed',status:'Active'}
+  ]);
+  DB.set('members',[
+    {id:3001,memberId:'MEM00001',societyId:'SOC0001',flatNo:'A-101',ownerName:'Rajesh Kumar Sharma',propType:'Residential',mobile:'9812345678',whatsapp:'9812345678',email:'rajesh@gmail.com',area:650,openingBalance:5000,openingDate:'2025-04-01',status:'Active'},
+    {id:3002,memberId:'MEM00002',societyId:'SOC0001',flatNo:'A-102',ownerName:'Priya Suresh Nair',propType:'Residential',mobile:'9823456789',whatsapp:'9823456789',email:'priya@gmail.com',area:750,openingBalance:0,openingDate:'2025-04-01',status:'Active'},
+    {id:3003,memberId:'MEM00003',societyId:'SOC0001',flatNo:'B-201',ownerName:'Vijay Anand Kulkarni',propType:'Residential',mobile:'9834567890',whatsapp:'9834567890',email:'vijay@gmail.com',area:800,openingBalance:2500,openingDate:'2025-04-01',status:'Active'},
+    {id:3004,memberId:'MEM00004',societyId:'SOC0001',flatNo:'B-202',ownerName:'Sunita Prakash Desai',propType:'Residential',mobile:'9845678901',whatsapp:'9845678901',email:'sunita@gmail.com',area:650,openingBalance:0,openingDate:'2025-04-01',status:'Active'},
+    {id:3005,memberId:'MEM00005',societyId:'SOC0002',flatNo:'A-01',ownerName:'Mahesh Babu Reddy',propType:'Residential',mobile:'9856789012',whatsapp:'9856789012',email:'mahesh@gmail.com',area:900,openingBalance:8000,openingDate:'2025-04-01',status:'Active'},
+    {id:3006,memberId:'MEM00006',societyId:'SOC0002',flatNo:'A-02',ownerName:'Deepika Raghavendra',propType:'Residential',mobile:'9867890123',whatsapp:'9867890123',email:'deepika@gmail.com',area:700,openingBalance:0,openingDate:'2025-04-01',status:'Active'},
+    {id:3007,memberId:'MEM00007',societyId:'SOC0003',flatNo:'101',ownerName:'Ashok Mehta',propType:'Residential',mobile:'9878901234',whatsapp:'9878901234',email:'ashok@gmail.com',area:850,openingBalance:0,openingDate:'2025-04-01',status:'Active'},
+    {id:3008,memberId:'MEM00008',societyId:'SOC0003',flatNo:'102',ownerName:'Rekha Trivedi',propType:'Residential',mobile:'9889012345',whatsapp:'9889012345',email:'rekha@gmail.com',area:950,openingBalance:3000,openingDate:'2025-04-01',status:'Active'}
+  ]);
+  DB.set('rates',[
+    {id:4001,rateId:'RATE0001',societyId:'SOC0001',flatNo:'A-101',compCode:'MAINT',compName:'Maintenance Charges',amount:1800,fromDate:'2025-04-01',toDate:''},
+    {id:4002,rateId:'RATE0002',societyId:'SOC0001',flatNo:'A-101',compCode:'SINK',compName:'Sinking Fund',amount:500,fromDate:'2025-04-01',toDate:''},
+    {id:4003,rateId:'RATE0003',societyId:'SOC0001',flatNo:'A-101',compCode:'WATER',compName:'Water Charges',amount:300,fromDate:'2025-04-01',toDate:''},
+    {id:4004,rateId:'RATE0004',societyId:'SOC0001',flatNo:'A-102',compCode:'MAINT',compName:'Maintenance Charges',amount:2100,fromDate:'2025-04-01',toDate:''},
+    {id:4005,rateId:'RATE0005',societyId:'SOC0001',flatNo:'A-102',compCode:'SINK',compName:'Sinking Fund',amount:600,fromDate:'2025-04-01',toDate:''},
+    {id:4006,rateId:'RATE0006',societyId:'SOC0001',flatNo:'B-201',compCode:'MAINT',compName:'Maintenance Charges',amount:2200,fromDate:'2025-04-01',toDate:''},
+    {id:4007,rateId:'RATE0007',societyId:'SOC0001',flatNo:'B-201',compCode:'SINK',compName:'Sinking Fund',amount:600,fromDate:'2025-04-01',toDate:''},
+    {id:4008,rateId:'RATE0008',societyId:'SOC0001',flatNo:'B-201',compCode:'PARK',compName:'Parking Charges',amount:500,fromDate:'2025-04-01',toDate:''},
+    {id:4009,rateId:'RATE0009',societyId:'SOC0001',flatNo:'B-202',compCode:'MAINT',compName:'Maintenance Charges',amount:1800,fromDate:'2025-04-01',toDate:''},
+    {id:4010,rateId:'RATE0010',societyId:'SOC0001',flatNo:'B-202',compCode:'WATER',compName:'Water Charges',amount:300,fromDate:'2025-04-01',toDate:''},
+    {id:4011,rateId:'RATE0011',societyId:'SOC0002',flatNo:'A-01',compCode:'MAINT',compName:'Maintenance Charges',amount:3000,fromDate:'2025-04-01',toDate:''},
+    {id:4012,rateId:'RATE0012',societyId:'SOC0002',flatNo:'A-01',compCode:'SINK',compName:'Sinking Fund',amount:800,fromDate:'2025-04-01',toDate:''},
+    {id:4013,rateId:'RATE0013',societyId:'SOC0002',flatNo:'A-02',compCode:'MAINT',compName:'Maintenance Charges',amount:2400,fromDate:'2025-04-01',toDate:''},
+    {id:4014,rateId:'RATE0014',societyId:'SOC0002',flatNo:'A-02',compCode:'WATER',compName:'Water Charges',amount:400,fromDate:'2025-04-01',toDate:''}
+  ]);
+  // Bills
+  const billDefs=[
+    {socId:'SOC0001',flatNo:'A-101',owner:'Rajesh Kumar Sharma',amt:2600},{socId:'SOC0001',flatNo:'A-102',owner:'Priya Suresh Nair',amt:2700},
+    {socId:'SOC0001',flatNo:'B-201',owner:'Vijay Anand Kulkarni',amt:3300},{socId:'SOC0001',flatNo:'B-202',owner:'Sunita Prakash Desai',amt:2100},
+    {socId:'SOC0002',flatNo:'A-01',owner:'Mahesh Babu Reddy',amt:3800},{socId:'SOC0002',flatNo:'A-02',owner:'Deepika Raghavendra',amt:2800}
+  ];
+  const months=['2025-04-01','2025-05-01','2025-06-01'];
+  const bills=[];let bn=18;
+  const ctr=DB.getObj('counters');ctr.bill=0;
+  billDefs.forEach(bd=>months.forEach(mo=>{ctr.bill++;const code=bd.socId==='SOC0001'?'SAI':'ANA';bills.push({id:5000+bn++,billNo:`${code}-25-${String(ctr.bill).padStart(6,'0')}`,date:mo,dueDate:addDays(mo,15),societyId:bd.socId,flatNo:bd.flatNo,ownerName:bd.owner,amount:bd.amt,billType:'Monthly',status:'Unpaid',components:[]});}));
+  DB.set('bills',bills);
+  DB.set('receipts',[
+    {id:6001,receiptNo:'SAI-25-000001',date:'2025-04-12',societyId:'SOC0001',flatNo:'A-101',ownerName:'Rajesh Kumar Sharma',mode:'NEFT',amount:2600,narration:'Apr 2025'},
+    {id:6002,receiptNo:'SAI-25-000002',date:'2025-04-15',societyId:'SOC0001',flatNo:'A-102',ownerName:'Priya Suresh Nair',mode:'UPI',amount:2700,narration:'Apr 2025'},
+    {id:6003,receiptNo:'SAI-25-000003',date:'2025-05-08',societyId:'SOC0001',flatNo:'A-101',ownerName:'Rajesh Kumar Sharma',mode:'NEFT',amount:2600,narration:'May 2025'},
+    {id:6004,receiptNo:'ANA-25-000001',date:'2025-04-10',societyId:'SOC0002',flatNo:'A-02',ownerName:'Deepika Raghavendra',mode:'Cheque',chequeNo:'001234',bankName:'SBI',amount:2800,narration:'Apr 2025'},
+    {id:6005,receiptNo:'SAI-25-000004',date:'2025-06-05',societyId:'SOC0001',flatNo:'B-202',ownerName:'Sunita Prakash Desai',mode:'Cash',amount:2100,narration:'Jun 2025'}
+  ]);
+  ctr.receipt=5;DB.setObj('counters',ctr);
+}
+
+// =====================================================
+// INIT ON PAGE LOAD
+// =====================================================
+window.addEventListener('DOMContentLoaded',()=>{
+  loadDemoData();
+});
+</script>
+</body>
+</html>
